@@ -1,17 +1,30 @@
 import fs from "node:fs";
 import path from "node:path";
-import { GoogleGenAI, type GenerateContentResponse } from "@google/genai";
-import { z } from "zod";
+import { GoogleGenAI } from "@google/genai";
 import {
   QuizInputSchema,
   QuizResponseSchema,
   type QuizInput,
   type QuizResponse,
 } from "./schema";
+import { searchTopicContext, type SearchResult } from "./tavily";
 
 const DEFAULT_MODEL = "gemini-3.1-flash-lite";
 
-function renderPrompt(input: QuizInput): string {
+function formatSearchContext(results: SearchResult[]): string {
+  if (results.length === 0) {
+    return "No live search results available.";
+  }
+
+  return results
+    .map(
+      (item, index) =>
+        `[${index + 1}] Title: ${item.title}\nURL: ${item.url}\nSnippet: ${item.content}`,
+    )
+    .join("\n\n");
+}
+
+function renderPrompt(input: QuizInput, searchContext: string): string {
   const templatePath = path.join(process.cwd(), "prompts", "quiz-generator.md");
   const template = fs.readFileSync(templatePath, "utf-8");
 
@@ -20,7 +33,8 @@ function renderPrompt(input: QuizInput): string {
     .replaceAll("{{targetRole}}", input.targetRole)
     .replaceAll("{{difficulty}}", input.difficulty)
     .replaceAll("{{questionCount}}", String(input.questionCount))
-    .replaceAll("{{language}}", input.language);
+    .replaceAll("{{language}}", input.language)
+    .replaceAll("{{searchContext}}", searchContext);
 }
 
 export function extractJson(text: string): unknown {
@@ -50,32 +64,6 @@ export function extractJson(text: string): unknown {
   }
 }
 
-function extractGroundingSources(
-  response: GenerateContentResponse,
-): Array<{ title: string; url: string }> {
-  const chunks =
-    response.candidates?.[0]?.groundingMetadata?.groundingChunks ?? [];
-  const seenUrls = new Set<string>();
-  const sources: Array<{ title: string; url: string }> = [];
-
-  for (const chunk of chunks) {
-    const uri = chunk.web?.uri?.trim();
-    if (!uri || seenUrls.has(uri)) {
-      continue;
-    }
-    if (!z.url().safeParse(uri).success) {
-      continue;
-    }
-    seenUrls.add(uri);
-    sources.push({
-      title: chunk.web?.title?.trim() || uri,
-      url: uri,
-    });
-  }
-
-  return sources;
-}
-
 function parseAndValidate(
   rawText: string,
 ):
@@ -103,35 +91,55 @@ function parseAndValidate(
   return { success: true, data: result.data };
 }
 
-function attachGroundingFallback(
-  quiz: QuizResponse,
-  groundingSources: Array<{ title: string; url: string }>,
+export function sanitizeSources(
+  result: QuizResponse,
+  verifiedUrls: Set<string>,
+  verifiedSourceMap?: Map<string, string>,
 ): QuizResponse {
-  if (
-    quiz.status === "success" &&
-    quiz.sources.length === 0 &&
-    groundingSources.length > 0
-  ) {
-    return {
-      ...quiz,
-      sources: groundingSources,
-    };
+  if (result.status !== "success") {
+    return result;
   }
-  return quiz;
-}
 
-function isQuotaError(err: unknown): boolean {
-  if (typeof err === "object" && err !== null) {
-    const record = err as Record<string, unknown>;
-    if (record.status === 429 || record.code === 429) {
-      return true;
+  const seenUrls = new Set<string>();
+  const sanitizedSources: Array<{ title: string; url: string }> = [];
+
+  for (const source of result.sources) {
+    if (!verifiedUrls.has(source.url) || seenUrls.has(source.url)) {
+      continue;
     }
+    seenUrls.add(source.url);
+    sanitizedSources.push({
+      title:
+        source.title.trim() ||
+        verifiedSourceMap?.get(source.url) ||
+        source.url,
+      url: source.url,
+    });
   }
-  const message = err instanceof Error ? err.message : String(err);
-  return (
-    message.includes("429") ||
-    message.toUpperCase().includes("RESOURCE_EXHAUSTED")
-  );
+
+  const sanitizedQuestions = result.questions.map((question) => {
+    if (question.sourceUrl && verifiedUrls.has(question.sourceUrl)) {
+      if (!seenUrls.has(question.sourceUrl)) {
+        seenUrls.add(question.sourceUrl);
+        sanitizedSources.push({
+          title:
+            verifiedSourceMap?.get(question.sourceUrl) || question.sourceUrl,
+          url: question.sourceUrl,
+        });
+      }
+      return question;
+    }
+    return {
+      ...question,
+      sourceUrl: null,
+    };
+  });
+
+  return {
+    ...result,
+    sources: sanitizedSources,
+    questions: sanitizedQuestions,
+  };
 }
 
 export async function generateQuiz(rawInput: QuizInput): Promise<QuizResponse> {
@@ -144,50 +152,30 @@ export async function generateQuiz(rawInput: QuizInput): Promise<QuizResponse> {
     );
   }
 
+  const searchResults = await searchTopicContext(input.topic, input.language);
+  const verifiedUrls = new Set(searchResults.map((r) => r.url));
+  const verifiedSourceMap = new Map(
+    searchResults.map((r) => [r.url, r.title]),
+  );
+  const searchContext = formatSearchContext(searchResults);
+
   const model = process.env.GEMINI_MODEL || DEFAULT_MODEL;
-  const enableGrounding = process.env.ENABLE_GROUNDING === "true";
   const ai = new GoogleGenAI({ apiKey });
-  const prompt = renderPrompt(input);
+  const prompt = renderPrompt(input, searchContext);
 
-  const callStandardGeneration = () =>
-    ai.models.generateContent({
-      model,
-      contents: prompt,
-      config: {
-        responseMimeType: "application/json",
-      },
-    });
+  const firstResponse = await ai.models.generateContent({
+    model,
+    contents: prompt,
+    config: {
+      responseMimeType: "application/json",
+    },
+  });
 
-  let firstResponse: GenerateContentResponse;
-  if (enableGrounding) {
-    try {
-      firstResponse = await ai.models.generateContent({
-        model,
-        contents: prompt,
-        config: {
-          tools: [{ googleSearch: {} }],
-        },
-      });
-    } catch (err) {
-      if (isQuotaError(err)) {
-        console.warn(
-          "Search grounding quota unavailable, falling back to standard generation...",
-        );
-        firstResponse = await callStandardGeneration();
-      } else {
-        throw err;
-      }
-    }
-  } else {
-    firstResponse = await callStandardGeneration();
-  }
-
-  const groundingSources = extractGroundingSources(firstResponse);
   const firstText = firstResponse.text ?? "";
   const firstAttempt = parseAndValidate(firstText);
 
   if (firstAttempt.success) {
-    return attachGroundingFallback(firstAttempt.data, groundingSources);
+    return sanitizeSources(firstAttempt.data, verifiedUrls, verifiedSourceMap);
   }
 
   // Perform 1 automatic self-repair retry
@@ -214,7 +202,7 @@ export async function generateQuiz(rawInput: QuizInput): Promise<QuizResponse> {
   const retryAttempt = parseAndValidate(retryText);
 
   if (retryAttempt.success) {
-    return attachGroundingFallback(retryAttempt.data, groundingSources);
+    return sanitizeSources(retryAttempt.data, verifiedUrls, verifiedSourceMap);
   }
 
   throw new Error(

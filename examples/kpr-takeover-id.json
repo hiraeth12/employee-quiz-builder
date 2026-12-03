@@ -1,86 +1,98 @@
 {
   "status": "success",
-  "quizTitle": "Kuis Lanjutan: Strategi dan Kalkulasi KPR Takeover untuk Sales Agent",
-  "summary": "Uji pemahaman tingkat lanjut mengenai proses, regulasi, dan perhitungan finansial dalam KPR Takeover di Indonesia guna mendukung agen properti dalam memberikan konsultasi terbaik kepada klien.",
+  "quizTitle": "Mastereri Proses dan Analisis Finansial KPR Takeover untuk Sales Agent",
+  "summary": "Kuis tingkat lanjut bagi sales agent 99 Group untuk menguasai perhitungan finansial mendalam, estimasi total biaya takeover KPR, analisis titik balik modal (break even point), dan strategi konsultasi klien properti.",
   "targetRole": "Sales Agent",
   "difficulty": "Advanced",
   "language": "id",
   "sources": [
     {
-      "title": "Ketentuan Biaya dan Proses KPR Takeover",
-      "url": "https://www.rumah123.com/panduan-properti/kpr-takeover-proses-dan-biaya"
+      "title": "Memahami Take Over KPR dan Cara Mengurusnya | HSBC Indonesia",
+      "url": "https://www.hsbc.co.id/1/PA_esf-ca-app-content/content/indonesia/personal/offers/news-and-lifestyle/files/articles/html/201910/memahami-take-over-kpr-dan-cara-mengurusnya.html"
+    },
+    {
+      "title": "Biaya Take Over KPR Bank di Indonesia",
+      "url": "https://www.pinhome.id/blog/biaya-take-over-kpr-bank-di-indonesia"
+    },
+    {
+      "title": "Apa Itu Take Over KPR? Panduan Lengkap untuk Memahami dan Memanfaatkannya | Loan Market Indonesia",
+      "url": "https://www.loanmarket.co.id/news/apa-itu-take-over-kpr-panduan-lengkap-untuk-memahami-dan-memanfaatkannya"
+    },
+    {
+      "title": "Hemat Puluhan Juta! Cara Takeover KPR 2026 yang Aman & Menguntungkan | Hoome",
+      "url": "https://www.hoome.id/blogs/cara-takeover-kredit-rumah-kpr-panduan-terlengkap-2026"
     }
   ],
   "questions": [
     {
       "id": "q1",
-      "question": "Seorang klien ingin melakukan KPR Takeover dengan fasilitas 'Top Up'. Komponen biaya apa saja yang umumnya wajib dipersiapkan oleh debitur selain biaya provisi dan administrasi bank baru?",
+      "question": "Sebagai Sales Agent yang mendampingi klien melakukan takeover KPR, berapa estimasi total persentase biaya keseluruhan (penalti pelunasan awal di bank lama ditambah biaya bank baru seperti appraisal, provisi, notaris, dan administrasi) dari sisa plafon pinjaman pokok yang umumnya harus disiapkan oleh klien?",
       "options": [
-        "Biaya appraisal ulang, penalti pelunasan dipercepat dari bank lama, dan biaya Notaris/APHT untuk pengikatan tambahan",
-        "Hanya biaya administrasi bank baru dan premi asuransi kebakaran tanpa biaya tambahan lain",
-        "Biaya balik nama sertifikat, pajak penjual (PPh), dan bea perolehan hak atas tanah dan bangunan (BPHTB)",
-        "Biaya provisi bank lama, denda keterlambatan, dan biaya balik nama di kantor pertanahan"
+        "Sekitar 1% hingga 2% dari sisa pinjaman pokok",
+        "Sekitar 4% hingga 5% dari sisa pinjaman pokok",
+        "Sekitar 10% hingga 15% dari sisa pinjaman pokok",
+        "Sekitar 20% hingga 25% dari sisa pinjaman pokok"
       ],
-      "correctIndex": 0,
-      "explanation": "Dalam KPR takeover dengan fasilitas top up, debitur harus memperhitungkan penalti pelunasan dipercepat di bank asal, biaya appraisal jaminan oleh bank baru, serta biaya akta pembebanan hak tanggungan (APHT) baru karena adanya penambahan plafon kredit.",
+      "correctIndex": 1,
+      "explanation": "Total biaya takeover KPR umumnya berkisar antara 4% hingga 5% dari sisa pinjaman pokok, yang terdiri dari penalti pelunasan awal (sekitar 1-2%) serta biaya bank baru dan notaris seperti appraisal, provisi, APHT, SKMHT, dan administrasi (sekitar 3%).",
       "category": "Mortgage & Legal",
-      "sourceUrl": "https://www.rumah123.com/panduan-properti/kpr-takeover-proses-dan-biaya"
+      "sourceUrl": "https://www.hoome.id/blogs/cara-takeover-kredit-rumah-kpr-panduan-terlengkap-2026"
     },
     {
       "id": "q2",
-      "question": "Apa dampak hukum dan administratif terhadap Hak Tanggungan lama ketika sebuah properti berhasil melalui proses KPR Takeover ke bank yang berbeda?",
+      "question": "Klien Anda memiliki sisa KPR sebesar Rp800 juta. Bunga KPR lama adalah 10% (cicilan Rp8 juta/bulan) dan bunga bank baru adalah 6,5% (cicilan Rp6,2 juta/bulan), sehingga terdapat penghematan cicilan Rp1,8 juta/bulan. Jika total biaya takeover yang harus dikeluarkan adalah Rp20 juta, berapa lama waktu yang dibutuhkan klien untuk mencapai titik balik modal (break even point)?",
       "options": [
-        "Hak Tanggungan lama secara otomatis beralih tanpa perlu proses roya di Badan Pertanahan Nasional (BPN)",
-        "Hak Tanggungan lama wajib dilakukan penghapusan (roya) terlebih dahulu sebelum Hak Tanggungan baru atas nama bank pengganti diterbitkan",
-        "Bank lama tetap memegang Hak Tanggungan bersama dengan bank baru hingga tenor pinjaman lunas sepenuhnya",
-        "Sertifikat tanah harus diubah status kepemilikannya menjadi atas nama bank baru selama masa kredit berlangsung"
+        "Sekitar 6 bulan",
+        "Sekitar 11 bulan",
+        "Sekitar 18 bulan",
+        "Sekitar 24 bulan"
       ],
       "correctIndex": 1,
-      "explanation": "Proses takeover mewajibkan adanya proses roya (penghapusan) Hak Tanggungan pada sertifikat di BPN yang dibuktikan dengan surat lunas dari bank lama, sebelum akhirnya bank baru mendaftarkan Hak Tanggungan yang baru.",
+      "explanation": "Titik balik modal (break even point) dihitung dengan membagi total biaya takeover dengan selisih penghematan cicilan bulanan: Rp20 juta ÷ Rp1,8 juta per bulan ≈ 11,11 bulan (sekitar 11 bulan).",
       "category": "Mortgage & Legal",
-      "sourceUrl": "https://www.rumah123.com/panduan-properti/kpr-takeover-proses-dan-biaya"
+      "sourceUrl": "https://www.loanmarket.co.id/news/apa-itu-take-over-kpr-panduan-lengkap-untuk-memahami-dan-memanfaatkannya"
     },
     {
       "id": "q3",
-      "question": "Bagaimana cara seorang Sales Agent menjelaskan skema 'penalti pelunasan dipercepat' kepada klien yang berniat melakukan takeover sebelum masa lock-in period berakhir?",
+      "question": "Manakah komponen biaya berikut yang secara spesifik dibayarkan kepada bank lama karena debitur melunasi fasilitas KPR sebelum masa perjanjian kredit (jatuh tempo) berakhir?",
       "options": [
-        "Penalti dihitung sebagai persentase tertentu dari sisa pokok pinjaman berjalan yang harus dibayarkan kepada bank asal sebagai kompensasi",
-        "Penalti adalah biaya administrasi tetap yang dibayarkan di muka kepada bank baru saat pengajuan aplikasi KPR",
-        "Penalti merupakan akumulasi bunga berjalan dari bulan pertama hingga bulan terakhir masa tenor pinjaman awal",
-        "Penalti adalah biaya pemeliharaan properti yang dipotong langsung dari nilai plafon KPR takeover"
+        "Biaya Akta Pembebanan Hak Tanggungan (APHT)",
+        "Biaya penalti pelunasan awal (penalty fee)",
+        "Biaya appraisal dan penilaian jaminan properti",
+        "Biaya provisi dan administrasi bank baru"
       ],
-      "correctIndex": 0,
-      "explanation": "Penalti pelunasan dipercepat (lock-in penalty) biasanya dikenakan oleh bank asal dengan persentase tertentu (misalnya 1%-3%) dari sisa pokok utang jika debitur melunasi pinjamannya sebelum masa komitmen berakhir.",
+      "correctIndex": 1,
+      "explanation": "Biaya penalti pelunasan awal (biasanya 1-2% dari sisa pokok pinjaman) dikenakan oleh bank lama sebagai kompensasi karena debitur melunasi pinjaman sebelum masa tenor atau periode lock-in period selesai.",
       "category": "Mortgage & Legal",
-      "sourceUrl": "https://www.rumah123.com/panduan-properti/kpr-takeover-proses-dan-biaya"
+      "sourceUrl": "https://www.hoome.id/blogs/cara-takeover-kredit-rumah-kpr-panduan-terlengkap-2026"
     },
     {
       "id": "q4",
-      "question": "Dalam skenario apa pengajuan KPR Takeover dengan opsi 'Top Up' berisiko tinggi ditolak oleh bank baru meskipun nilai appraisal properti meningkat signifikan?",
+      "question": "Dalam proses pengajuan take over KPR ke bank baru, salah satu tahap awal yang wajib dilalui adalah penilaian kembali nilai pasar aset properti oleh pihak independen atau internal bank. Apa istilah dan kisaran biaya umum untuk layanan ini?",
       "options": [
-        "Rasio Debt Service Ratio (DSR) klien melampaui batas maksimum yang ditentukan bank akibat akumulasi cicilan baru dan utang lain",
-        "Sertifikat properti masih atas nama pengembang dan belum dipecah atas nama pemilik saat ini",
-        "Klien memiliki sejarah pelunasan KPR sebelumnya yang lancar tanpa pernah mengalami tunggakan",
-        "Bank asal memberikan diskon suku bunga ketika klien mengajukan surat permohonan pindah bank"
+        "Biaya Appraisal dengan kisaran Rp300.000 hingga Rp2.000.000",
+        "Biaya Notaris dengan kisaran Rp10.000.000 hingga Rp25.000.000",
+        "Biaya Provisi Bank dengan kisaran flat Rp5.000.000",
+        "Biaya SKMHT dengan kisaran Rp150.000 hingga Rp500.000"
       ],
       "correctIndex": 0,
-      "explanation": "Meskipun nilai agunan naik, bank baru tetap menghitung kapasitas pembayaran melalui Debt Service Ratio (DSR). Jika total cicilan (cicilan takeover ditambah top up) melebihi ambang batas DSR bank (biasanya 40-50% dari penghasilan bersih), pengajuan akan ditolak.",
+      "explanation": "Biaya appraisal adalah pembayaran untuk menilai harga properti yang akan di-take over, dengan kisaran umum antara Rp300.000 hingga Rp2.000.000 tergantung pada bank, lokasi, dan jenis propertinya.",
       "category": "Mortgage & Legal",
-      "sourceUrl": "https://www.rumah123.com/panduan-properti/kpr-takeover-proses-dan-biaya"
+      "sourceUrl": "https://www.pinhome.id/blog/biaya-take-over-kpr-bank-di-indonesia"
     },
     {
       "id": "q5",
-      "question": "Mengapa penting bagi Sales Agent untuk memahami sisa tenor (remaining tenor) ketika membantu klien membandingkan penawaran suku bunga fixed dari beberapa bank dalam proses takeover?",
+      "question": "Sebagai agen properti profesional di 99 Group, argumen konsultasi strategis mana yang paling tepat diberikan kepada klien yang ingin melakukan take over KPR saat suku bunga pasar sedang tren turun?",
       "options": [
-        "Suku bunga fixed promosi biasanya hanya berlaku untuk periode tertentu (misal 1 hingga 5 tahun pertama), sehingga proyeksi cicilan setelah masa fixed berakhir harus dihitung cermat terhadap sisa tenor",
-        "Sisa tenor menentukan apakah bank akan mengenakan Pajak Penghasilan tambahan saat proses pengalihan kredit",
-        "Bank baru mewajibkan sisa tenor diperpanjang hingga batas usia maksimal pensiun tanpa terkecuali",
-        "Periode sisa tenor menentukan besarnya nilai jual objek pajak (NJOP) yang ditetapkan oleh pemerintah daerah"
+        "Menyarankan untuk langsung melakukan take over tanpa menghitung biaya penalti karena selisih bunga selalu memberikan keuntungan instan dalam minggu pertama",
+        "Menganalisis total biaya keseluruhan takeover (penalti + biaya bank baru + notaris) dibandingkan dengan akumulasi penghematan cicilan agar klien tahu kapan investasi tersebut efisien secara finansial",
+        "Memastikan klien hanya melihat besaran plafon pinjaman baru yang lebih tinggi (top up) tanpa memperhatikan kemampuan arus kas bulanan",
+        "Menyarankan klien untuk mengabaikan bank baru dan hanya bernegosiasi ulang dengan bank lama tanpa memperhitungkan klausul lock-in period"
       ],
-      "correctIndex": 0,
-      "explanation": "Suku bunga fixed pada KPR takeover bersifat sementara (promosi). Agen harus paham bahwa setelah masa fixed habis, suku bunga akan menjadi floating, sehingga perhitungan jangka panjang terhadap sisa tenor sangat krusial bagi cash flow klien.",
-      "category": "Mortgage & Legal",
-      "sourceUrl": "https://www.rumah123.com/panduan-properti/kpr-takeover-proses-dan-biaya"
+      "correctIndex": 1,
+      "explanation": "Sebagai sales agent tingkat lanjut, pendekatan terbaik adalah melakukan analisis biaya komprehensif (break even analysis) guna memastikan bahwa penghematan jangka panjang dari suku bunga baru benar-benar melampaui biaya transaksi awal takeover.",
+      "category": "Sales Skills",
+      "sourceUrl": "https://www.loanmarket.co.id/news/apa-itu-take-over-kpr-panduan-lengkap-untuk-memahami-dan-memanfaatkannya"
     }
   ]
 }

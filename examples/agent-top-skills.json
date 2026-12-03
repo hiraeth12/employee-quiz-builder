@@ -1,86 +1,90 @@
 {
   "status": "success",
-  "quizTitle": "Top Skills for Property Agents in 2025",
-  "summary": "A foundational quiz for 99 Group sales agents focusing on the essential digital, communication, and market analysis skills required to succeed in the evolving 2025 real estate landscape.",
+  "quizTitle": "Top Skills for Property Agents in 2025: Beginner Fundamentals",
+  "summary": "A foundational quiz for Sales Agents at 99 Group to master the essential skills needed to succeed in the evolving 2025 real estate landscape.",
   "targetRole": "Sales Agent",
   "difficulty": "Beginner",
   "language": "en",
   "sources": [
     {
-      "title": "Rumah123 Property Market Outlook 2025",
-      "url": "https://www.rumah123.com"
+      "title": "10 Skills Every Real Estate Agent NEEDS to MASTER in 2025.",
+      "url": "https://www.youtube.com/watch?v=Gio57OHQ1ag"
+    },
+    {
+      "title": "15 Real Estate Skills Every Agent Must Acquire [2025]",
+      "url": "https://telecrm.in/blog/real-estate-skills"
     }
   ],
   "questions": [
     {
       "id": "q1",
-      "question": "Why is digital literacy and proficiency in proptech portals increasingly critical for property agents in 2025?",
+      "question": "Why is Local Market Intelligence considered a critical skill for property agents in 2025?",
       "options": [
-        "It replaces the need for face-to-face client meetings entirely",
-        "It enables agents to maximize online lead generation and manage listings efficiently",
-        "It allows agents to bypass property regulations and legal checks",
-        "It is only required for administrative staff, not sales agents"
+        "It allows agents to memorize standard legal paperwork faster",
+        "It helps agents become trusted experts who guide buyers to make confident, informed decisions",
+        "It eliminates the need to use digital property portals like Rumah123 or 99.co",
+        "It guarantees that property prices will never drop in any economic condition"
       ],
       "correctIndex": 1,
-      "explanation": "In 2025, digital literacy on proptech platforms like Rumah123 and 99.co is vital for maximizing online visibility, capturing digital leads, and streamlining property marketing.",
-      "category": "Proptech & Portals",
-      "sourceUrl": "https://www.rumah123.com"
+      "explanation": "Having a strong grasp of local market trends, property values, and neighborhood specifics helps you guide clients to make confident decisions matching their needs, which builds trust and accelerates deals.",
+      "category": "Market Intelligence",
+      "sourceUrl": "https://telecrm.in/blog/real-estate-skills"
     },
     {
       "id": "q2",
-      "question": "What is a key benefit of using virtual tours and high-quality digital media in modern property sales?",
+      "question": "How does Tech and A.I. Fluency benefit a modern real estate sales agent?",
       "options": [
-        "They eliminate the need to disclose property defects",
-        "They allow prospective buyers to pre-qualify properties remotely and save time",
-        "They guarantee a same-day transaction closing",
-        "They reduce the final selling price of the home"
+        "By replacing the need for human communication entirely",
+        "By leveraging modern tools like ChatGPT, Gamma, and automation to streamline tasks and boost efficiency",
+        "By automatically handling closing contracts without requiring legal review",
+        "By slowing down lead response times to ensure higher quality"
       ],
       "correctIndex": 1,
-      "explanation": "Virtual tours empower modern buyers to thoroughly inspect properties online first, making physical viewings much more efficient and targeted.",
-      "category": "Customer Experience",
-      "sourceUrl": "https://www.rumah123.com"
+      "explanation": "Tech and AI fluency involves leveraging digital tools like ChatGPT and automation software to enhance productivity, content creation, and client engagement.",
+      "category": "Tech & AI Fluency",
+      "sourceUrl": "https://www.youtube.com/watch?v=Gio57OHQ1ag"
     },
     {
       "id": "q3",
-      "question": "How should a beginner agent approach data-driven advisory for clients looking to buy property in 2025?",
+      "question": "What is the primary objective of consistent Content Creation for property agents?",
       "options": [
-        "By relying solely on personal intuition rather than market data",
-        "By using recent neighborhood price trends and market reports to guide client decisions",
-        "By promising guaranteed rental yields within the first month",
-        "By discouraging clients from researching online market prices"
+        "To replace traditional face-to-face property viewings",
+        "To attract potential leads organically while you sleep through digital visibility",
+        "To avoid speaking directly with prospective home buyers",
+        "To comply with mandatory government advertising regulations"
       ],
       "correctIndex": 1,
-      "explanation": "Modern buyers expect agents to act as trusted advisors backed by accurate portal data, neighborhood price trends, and localized market insights.",
-      "category": "Market Trends",
-      "sourceUrl": "https://www.rumah123.com"
+      "explanation": "Content creation helps agents build a digital footprint that attracts potential leads organically and establishes personal branding over time.",
+      "category": "Content Creation",
+      "sourceUrl": "https://www.youtube.com/watch?v=Gio57OHQ1ag"
     },
     {
       "id": "q4",
-      "question": "What does responsive communication mean in the context of modern omnichannel lead management?",
+      "question": "In the context of 2025 real estate sales, what does 'Discipline' primarily mean for an agent?",
       "options": [
-        "Replying to client inquiries across WhatsApp, portal chats, and social media within a timely window",
-        "Calling prospective clients late at night to show dedication",
-        "Limiting communication strictly to physical office visits",
-        "Using automated bots that never transfer the chat to a human agent"
+        "Following strict company dress codes every single day",
+        "Working twenty-four hours a day without taking breaks",
+        "Outlasting your excuses and maintaining consistent daily prospecting routines",
+        "Strictly obeying competitor brokerage pricing strategies"
       ],
-      "correctIndex": 0,
-      "explanation": "Today's property seekers browse across multiple digital channels and expect swift, professional responses wherever they initiate contact.",
-      "category": "Customer Experience",
-      "sourceUrl": null
+      "correctIndex": 2,
+      "explanation": "Discipline in sales focuses on outlasting your excuses, maintaining daily productivity routines, and staying consistent even when results take time to show.",
+      "category": "Discipline & Habits",
+      "sourceUrl": "https://www.youtube.com/watch?v=Gio57OHQ1ag"
     },
     {
       "id": "q5",
-      "question": "Why is basic knowledge of mortgage options (such as KPR) an essential skill for property sales agents?",
+      "question": "Why is Personal Branding important for property agents standing out in a competitive market?",
       "options": [
-        "Agents are legally required to approve mortgage loans themselves",
-        "It helps agents assist buyers in understanding their financing capacity and speeds up transactions",
-        "It replaces the role of banking institutions completely",
-        "It is only relevant for luxury real estate transactions"
+        "It helps agents stand out so clients remember and trust them instead of blending in",
+        "It legally protects agents from property transaction liabilities",
+        "It removes the necessity of paying listing fees on property portals",
+        "It guarantees exclusive rights to every listing in a specific neighborhood"
       ],
       "correctIndex": 1,
-      "explanation": "Understanding KPR basics enables agents to pre-qualify buyers financially, matching them with properties they can actually afford and avoiding failed deals.",
-      "category": "Sales Skills",
-      "sourceUrl": null
+      "explanation": "Personal branding helps you stand out in a crowded market, ensuring prospective buyers and sellers recognize your unique value proposition and trust your expertise.",
+      "category": "Personal Branding",
+      "sourceUrl": "https://www.youtube.com/watch?v=Gio57OHQ1ag"
     }
   ]
 }

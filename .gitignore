@@ -41,3 +41,20 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+# Playwright
+node_modules/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+# Playwright CLI output (may contain credentials)
+.playwright-cli/
+
+# ai-slop
+.agents/
+.impeccable/
+.playwright/
+.playwright-cli/
+.gemini/
+.codex/

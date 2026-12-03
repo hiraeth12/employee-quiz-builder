@@ -1,0 +1,33 @@
+{
+  "skills": {
+    "animate-ui": {
+      "commit": "a8782891b34d92d9fdfbbecfb5f3ae735d84644b",
+      "computedHash": "710bd3633fad70b19a4071744d6f677354ffdc28e44f1a1b633f5dcb8447608e",
+      "skillPath": "skills/animate-ui/SKILL.md",
+      "source": "imskyleen/animate-ui",
+      "sourceType": "github"
+    },
+    "goey-toast": {
+      "commit": "6b877dde476c0bf7bd5b03843a5dfa64ce4feddc",
+      "computedHash": "0c2116232df8a2ee26a38bf58cf597dc52c53de2125682c914169ff8ad18c3b7",
+      "skillPath": "skills/goey-toast/SKILL.md",
+      "source": "anl331/goey-toast",
+      "sourceType": "github"
+    },
+    "web-design-guidelines": {
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "computedHash": "5994e4cfd86144903d2ba750f862b9e36af15e3297aac983679e347b99f6cb71",
+      "skillPath": "skills/web-design-guidelines/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    },
+    "writing-guidelines": {
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "computedHash": "fe1390adbe2f7ba68d5fb85d3b14a1d55e71ce04cff5c175245c550d1c3a6f7e",
+      "skillPath": "skills/writing-guidelines/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

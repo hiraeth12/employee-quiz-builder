@@ -1,90 +1,94 @@
 {
   "status": "success",
-  "quizTitle": "Jakarta Property Market Updates & Trends",
-  "summary": "An intermediate quiz designed for 99 Group general employees to test understanding of Jakarta's evolving property market dynamics, infrastructure impacts, and residential demand shifts.",
+  "quizTitle": "Jakarta Property Market Updates: Intermediate Insights",
+  "summary": "An intermediate quiz designed for 99 Group general employees to test their knowledge of recent supply trends, office occupancy rates, and residential price movements across the Jakarta property market.",
   "targetRole": "General Employee",
   "difficulty": "Intermediate",
   "language": "en",
   "sources": [
     {
-      "title": "Indonesia Property Market Report Q3 2023",
-      "url": "https://www.rumah123.com/flash-report-oktober-2023"
+      "title": "Jakarta Property Market Update Q2 2026 | CBRE Indonesia",
+      "url": "https://indonesia.cbre.com/insights/reports/jakarta-property-market-update-q2-2026"
     },
     {
-      "title": "Jakarta Transit-Oriented Development and Property Trends",
-      "url": "https://www.99.co/id/panduan-properti/perkembangan-properti-jakarta"
+      "title": "Indonesia's Residential Property Market Analysis 2026",
+      "url": "https://www.globalpropertyguide.com/asia/indonesia/price-history"
+    },
+    {
+      "title": "Invest Indonesia - Indonesia Exclusive Investment and Development Updates",
+      "url": "https://investindonesia.co.id/category/investing/property/feed"
     }
   ],
   "questions": [
     {
       "id": "q1",
-      "question": "How has the expansion of mass transit infrastructure (LRT, MRT, and KRL) primarily influenced residential property demand in Jakarta over recent years?",
+      "question": "According to Q2 2026 market insights, what drove the increase in Jakarta's CBD office occupancy rate to 76.3%?",
       "options": [
-        "It has shifted demand completely away from suburban landed houses toward ultra-luxury skyscrapers in North Jakarta",
-        "It has accelerated interest in Transit-Oriented Development (TOD) properties and commuter-accessible suburban townships",
-        "It has reduced property values near stations due to noise pollution concerns",
-        "It has had virtually no measurable impact on buyer preferences or housing prices"
+        "Strong demand primarily concentrated in Premium Grade and Grade A offices",
+        "A massive influx of newly built government office towers in the city center",
+        "Significant downsizing by multinational tech corporations into flexible spaces",
+        "A sharp drop in base rental prices across all CBD commercial sectors"
       ],
-      "correctIndex": 1,
-      "explanation": "Mass transit expansions like MRT and LRT have significantly boosted the appeal of Transit-Oriented Development (TOD) apartments and well-connected suburban landed housing as urban professionals seek better commute times.",
-      "category": "Market Trends",
-      "sourceUrl": "https://www.99.co/id/panduan-properti/perkembangan-properti-jakarta"
+      "correctIndex": 0,
+      "explanation": "CBRE Indonesia reported that leasing momentum in the CBD pushed occupancy to 76.3% in Q2 2026, driven specifically by strong demand for Premium Grade and Grade A offices.",
+      "category": "Commercial Real Estate",
+      "sourceUrl": "https://indonesia.cbre.com/insights/reports/jakarta-property-market-update-q2-2026"
     },
     {
       "id": "q2",
-      "question": "Which demographic segment has consistently driven the highest volume of online property searches and inquiries on portals like Rumah123 and 99.co in the Greater Jakarta area?",
+      "question": "What structural supply trend characterized Jakarta's residential strata-title market in early 2026?",
       "options": [
-        "Retirees looking for farmland and rural estates",
-        "Millennials and Gen Z first-time homebuyers seeking affordable and mid-market housing",
-        "Foreign institutional investors purchasing commercial warehouses",
-        "High-net-worth individuals strictly investing in ultra-luxury penthouses"
+        "An unprecedented oversupply of luxury condominiums in South Jakarta",
+        "A sharp surge of new high-rise launches driven by foreign developers",
+        "Subdued overall new supply with cumulative stock growing at less than 3% annually",
+        "Complete stagnation with zero new strata-title units entering the market"
       ],
-      "correctIndex": 1,
-      "explanation": "Millennials and Gen Z represent the largest cohort entering the property market, heavily utilizing digital property portals for their first home purchases, typically focusing on affordable to mid-market residential segments.",
-      "category": "Consumer Behavior",
-      "sourceUrl": "https://www.rumah123.com/flash-report-oktober-2023"
+      "correctIndex": 2,
+      "explanation": "Jakarta has entered a structural supply adjustment where new supply has largely dried up, adding only 192 strata-title units in Q1 2026 and maintaining an annual growth rate of less than 3%.",
+      "category": "Residential Market",
+      "sourceUrl": "https://www.globalpropertyguide.com/asia/indonesia/price-history"
     },
     {
       "id": "q3",
-      "question": "What is a major trend observed in Jakarta's secondary and primary residential markets regarding property sizes in recent years?",
+      "question": "In the residential housing sector, which area recorded the sharpest rise in house prices for units under 60 square meters, reaching a median of IDR 900 million?",
       "options": [
-        "Developers are exclusively building sprawling estates exceeding 500 square meters",
-        "Compact, multi-functional homes and minimalist vertical units are gaining popularity due to land scarcity and pricing",
-        "Buyers are abandoning apartments entirely in favor of multi-acre compounds in central Jakarta",
-        "Property sizes are doubling because construction costs have drastically decreased"
+        "South Jakarta",
+        "Central Jakarta",
+        "West Jakarta",
+        "East Jakarta"
       ],
       "correctIndex": 1,
-      "explanation": "Due to rising land costs in central Jakarta and shifting preferences among urban buyers, developers increasingly offer compact, space-efficient layouts that maximize functionality.",
-      "category": "Housing Supply",
-      "sourceUrl": "https://www.rumah123.com/flash-report-oktober-2023"
+      "explanation": "Central Jakarta posted the sharpest rise in house prices for units under 60 square meters, achieving a 47.1% year-on-year jump to a median of IDR 900 million.",
+      "category": "Residential Market",
+      "sourceUrl": "https://investindonesia.co.id/category/investing/property/feed"
     },
     {
       "id": "q4",
-      "question": "When analyzing property price indexes in Jakarta, what does a stabilizing or slight upward movement in the secondary residential market typically indicate?",
+      "question": "Which sector within Jakarta's industrial and logistics market demonstrated robust performance with 62 hectares of land absorbed?",
       "options": [
-        "A total collapse of the banking sector and mortgage availability",
-        "Healthy, sustained organic demand and realistic price expectations from property owners",
-        "An immediate government ban on property resales",
-        "That all sellers are artificially inflating prices without any buyer interest"
+        "Traditional retail warehousing and textile storage hubs",
+        "Inner-city micro-fulfillment hubs for fast-moving consumer goods",
+        "The industrial and logistics sector driven by growing data center demand",
+        "Automotive assembly and heavy machinery storage yards"
       ],
-      "correctIndex": 1,
-      "explanation": "A stable or moderately growing secondary market reflects healthy liquidity and realistic pricing alignment between buyers and sellers, distinct from speculative bubbles.",
-      "category": "Market Analysis",
-      "sourceUrl": "https://www.99.co/id/panduan-properti/perkembangan-properti-jakarta"
+      "correctIndex": 2,
+      "explanation": "The industrial and logistics sector remained robust with 62 hectares absorbed, occupancy rising to 91.2%, and increasing demand from data centers pushing land values higher.",
+      "category": "Industrial & Logistics",
+      "sourceUrl": "https://indonesia.cbre.com/insights/reports/jakarta-property-market-update-q2-2026"
     },
     {
-      "id": "q5s",
-      "question": "How do government financing incentives, such as VAT exemptions for landed houses and apartments (PPN DTP), generally impact buyer behavior on digital proptech platforms?",
+      "id": "q5",
+      "question": "What factor primarily contributed to the healthy leasing demand and higher occupancy rates observed in Jakarta's retail market?",
       "options": [
-        "They cause buyers to completely halt their searches while waiting for taxes to be doubled",
-        "They create temporary surges in listing views and lead generation for eligible ready-stock properties",
-        "They only affect commercial office rentals and have no bearing on residential buyers",
-        "They discourage developers from listing new inventory on portals"
+        "A massive influx of international luxury fashion flagship stores",
+        "Strong leasing demand led by F&B, beauty, and variety stores",
+        "Deep rental discounts mandated by municipal retail associations",
+        "The complete conversion of traditional malls into entertainment complexes"
       ],
       "correctIndex": 1,
-      "explanation": "Government incentives like PPN DTP (Government-Borne VAT) directly lower purchasing costs for eligible ready-stock residential units, creating notable spikes in consumer interest and portal engagement.",
-      "category": "Financing & Regulations",
-      "sourceUrl": "https://www.rumah123.com/flash-report-oktober-2023"
+      "explanation": "Jakarta's retail market remained strong with mall occupancy rising on healthy leasing demand, specifically led by robust activity from F&B, beauty, and variety stores.",
+      "category": "Retail Real Estate",
+      "sourceUrl": "https://indonesia.cbre.com/insights/reports/jakarta-property-market-update-q2-2026"
     }
   ]
 }
