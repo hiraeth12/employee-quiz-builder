@@ -1,0 +1,90 @@
+{
+  "status": "success",
+  "quizTitle": "Jakarta Property Market Updates & Trends",
+  "summary": "An intermediate quiz designed for 99 Group general employees to test understanding of Jakarta's evolving property market dynamics, infrastructure impacts, and residential demand shifts.",
+  "targetRole": "General Employee",
+  "difficulty": "Intermediate",
+  "language": "en",
+  "sources": [
+    {
+      "title": "Indonesia Property Market Report Q3 2023",
+      "url": "https://www.rumah123.com/flash-report-oktober-2023"
+    },
+    {
+      "title": "Jakarta Transit-Oriented Development and Property Trends",
+      "url": "https://www.99.co/id/panduan-properti/perkembangan-properti-jakarta"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "question": "How has the expansion of mass transit infrastructure (LRT, MRT, and KRL) primarily influenced residential property demand in Jakarta over recent years?",
+      "options": [
+        "It has shifted demand completely away from suburban landed houses toward ultra-luxury skyscrapers in North Jakarta",
+        "It has accelerated interest in Transit-Oriented Development (TOD) properties and commuter-accessible suburban townships",
+        "It has reduced property values near stations due to noise pollution concerns",
+        "It has had virtually no measurable impact on buyer preferences or housing prices"
+      ],
+      "correctIndex": 1,
+      "explanation": "Mass transit expansions like MRT and LRT have significantly boosted the appeal of Transit-Oriented Development (TOD) apartments and well-connected suburban landed housing as urban professionals seek better commute times.",
+      "category": "Market Trends",
+      "sourceUrl": "https://www.99.co/id/panduan-properti/perkembangan-properti-jakarta"
+    },
+    {
+      "id": "q2",
+      "question": "Which demographic segment has consistently driven the highest volume of online property searches and inquiries on portals like Rumah123 and 99.co in the Greater Jakarta area?",
+      "options": [
+        "Retirees looking for farmland and rural estates",
+        "Millennials and Gen Z first-time homebuyers seeking affordable and mid-market housing",
+        "Foreign institutional investors purchasing commercial warehouses",
+        "High-net-worth individuals strictly investing in ultra-luxury penthouses"
+      ],
+      "correctIndex": 1,
+      "explanation": "Millennials and Gen Z represent the largest cohort entering the property market, heavily utilizing digital property portals for their first home purchases, typically focusing on affordable to mid-market residential segments.",
+      "category": "Consumer Behavior",
+      "sourceUrl": "https://www.rumah123.com/flash-report-oktober-2023"
+    },
+    {
+      "id": "q3",
+      "question": "What is a major trend observed in Jakarta's secondary and primary residential markets regarding property sizes in recent years?",
+      "options": [
+        "Developers are exclusively building sprawling estates exceeding 500 square meters",
+        "Compact, multi-functional homes and minimalist vertical units are gaining popularity due to land scarcity and pricing",
+        "Buyers are abandoning apartments entirely in favor of multi-acre compounds in central Jakarta",
+        "Property sizes are doubling because construction costs have drastically decreased"
+      ],
+      "correctIndex": 1,
+      "explanation": "Due to rising land costs in central Jakarta and shifting preferences among urban buyers, developers increasingly offer compact, space-efficient layouts that maximize functionality.",
+      "category": "Housing Supply",
+      "sourceUrl": "https://www.rumah123.com/flash-report-oktober-2023"
+    },
+    {
+      "id": "q4",
+      "question": "When analyzing property price indexes in Jakarta, what does a stabilizing or slight upward movement in the secondary residential market typically indicate?",
+      "options": [
+        "A total collapse of the banking sector and mortgage availability",
+        "Healthy, sustained organic demand and realistic price expectations from property owners",
+        "An immediate government ban on property resales",
+        "That all sellers are artificially inflating prices without any buyer interest"
+      ],
+      "correctIndex": 1,
+      "explanation": "A stable or moderately growing secondary market reflects healthy liquidity and realistic pricing alignment between buyers and sellers, distinct from speculative bubbles.",
+      "category": "Market Analysis",
+      "sourceUrl": "https://www.99.co/id/panduan-properti/perkembangan-properti-jakarta"
+    },
+    {
+      "id": "q5s",
+      "question": "How do government financing incentives, such as VAT exemptions for landed houses and apartments (PPN DTP), generally impact buyer behavior on digital proptech platforms?",
+      "options": [
+        "They cause buyers to completely halt their searches while waiting for taxes to be doubled",
+        "They create temporary surges in listing views and lead generation for eligible ready-stock properties",
+        "They only affect commercial office rentals and have no bearing on residential buyers",
+        "They discourage developers from listing new inventory on portals"
+      ],
+      "correctIndex": 1,
+      "explanation": "Government incentives like PPN DTP (Government-Borne VAT) directly lower purchasing costs for eligible ready-stock residential units, creating notable spikes in consumer interest and portal engagement.",
+      "category": "Financing & Regulations",
+      "sourceUrl": "https://www.rumah123.com/flash-report-oktober-2023"
+    }
+  ]
+}

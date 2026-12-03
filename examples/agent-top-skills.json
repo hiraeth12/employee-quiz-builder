@@ -1,0 +1,86 @@
+{
+  "status": "success",
+  "quizTitle": "Top Skills for Property Agents in 2025",
+  "summary": "A foundational quiz for 99 Group sales agents focusing on the essential digital, communication, and market analysis skills required to succeed in the evolving 2025 real estate landscape.",
+  "targetRole": "Sales Agent",
+  "difficulty": "Beginner",
+  "language": "en",
+  "sources": [
+    {
+      "title": "Rumah123 Property Market Outlook 2025",
+      "url": "https://www.rumah123.com"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Why is digital literacy and proficiency in proptech portals increasingly critical for property agents in 2025?",
+      "options": [
+        "It replaces the need for face-to-face client meetings entirely",
+        "It enables agents to maximize online lead generation and manage listings efficiently",
+        "It allows agents to bypass property regulations and legal checks",
+        "It is only required for administrative staff, not sales agents"
+      ],
+      "correctIndex": 1,
+      "explanation": "In 2025, digital literacy on proptech platforms like Rumah123 and 99.co is vital for maximizing online visibility, capturing digital leads, and streamlining property marketing.",
+      "category": "Proptech & Portals",
+      "sourceUrl": "https://www.rumah123.com"
+    },
+    {
+      "id": "q2",
+      "question": "What is a key benefit of using virtual tours and high-quality digital media in modern property sales?",
+      "options": [
+        "They eliminate the need to disclose property defects",
+        "They allow prospective buyers to pre-qualify properties remotely and save time",
+        "They guarantee a same-day transaction closing",
+        "They reduce the final selling price of the home"
+      ],
+      "correctIndex": 1,
+      "explanation": "Virtual tours empower modern buyers to thoroughly inspect properties online first, making physical viewings much more efficient and targeted.",
+      "category": "Customer Experience",
+      "sourceUrl": "https://www.rumah123.com"
+    },
+    {
+      "id": "q3",
+      "question": "How should a beginner agent approach data-driven advisory for clients looking to buy property in 2025?",
+      "options": [
+        "By relying solely on personal intuition rather than market data",
+        "By using recent neighborhood price trends and market reports to guide client decisions",
+        "By promising guaranteed rental yields within the first month",
+        "By discouraging clients from researching online market prices"
+      ],
+      "correctIndex": 1,
+      "explanation": "Modern buyers expect agents to act as trusted advisors backed by accurate portal data, neighborhood price trends, and localized market insights.",
+      "category": "Market Trends",
+      "sourceUrl": "https://www.rumah123.com"
+    },
+    {
+      "id": "q4",
+      "question": "What does responsive communication mean in the context of modern omnichannel lead management?",
+      "options": [
+        "Replying to client inquiries across WhatsApp, portal chats, and social media within a timely window",
+        "Calling prospective clients late at night to show dedication",
+        "Limiting communication strictly to physical office visits",
+        "Using automated bots that never transfer the chat to a human agent"
+      ],
+      "correctIndex": 0,
+      "explanation": "Today's property seekers browse across multiple digital channels and expect swift, professional responses wherever they initiate contact.",
+      "category": "Customer Experience",
+      "sourceUrl": null
+    },
+    {
+      "id": "q5",
+      "question": "Why is basic knowledge of mortgage options (such as KPR) an essential skill for property sales agents?",
+      "options": [
+        "Agents are legally required to approve mortgage loans themselves",
+        "It helps agents assist buyers in understanding their financing capacity and speeds up transactions",
+        "It replaces the role of banking institutions completely",
+        "It is only relevant for luxury real estate transactions"
+      ],
+      "correctIndex": 1,
+      "explanation": "Understanding KPR basics enables agents to pre-qualify buyers financially, matching them with properties they can actually afford and avoiding failed deals.",
+      "category": "Sales Skills",
+      "sourceUrl": null
+    }
+  ]
+}

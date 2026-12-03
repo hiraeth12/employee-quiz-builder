@@ -1,0 +1,86 @@
+{
+  "status": "success",
+  "quizTitle": "Kuis Lanjutan: Strategi dan Kalkulasi KPR Takeover untuk Sales Agent",
+  "summary": "Uji pemahaman tingkat lanjut mengenai proses, regulasi, dan perhitungan finansial dalam KPR Takeover di Indonesia guna mendukung agen properti dalam memberikan konsultasi terbaik kepada klien.",
+  "targetRole": "Sales Agent",
+  "difficulty": "Advanced",
+  "language": "id",
+  "sources": [
+    {
+      "title": "Ketentuan Biaya dan Proses KPR Takeover",
+      "url": "https://www.rumah123.com/panduan-properti/kpr-takeover-proses-dan-biaya"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Seorang klien ingin melakukan KPR Takeover dengan fasilitas 'Top Up'. Komponen biaya apa saja yang umumnya wajib dipersiapkan oleh debitur selain biaya provisi dan administrasi bank baru?",
+      "options": [
+        "Biaya appraisal ulang, penalti pelunasan dipercepat dari bank lama, dan biaya Notaris/APHT untuk pengikatan tambahan",
+        "Hanya biaya administrasi bank baru dan premi asuransi kebakaran tanpa biaya tambahan lain",
+        "Biaya balik nama sertifikat, pajak penjual (PPh), dan bea perolehan hak atas tanah dan bangunan (BPHTB)",
+        "Biaya provisi bank lama, denda keterlambatan, dan biaya balik nama di kantor pertanahan"
+      ],
+      "correctIndex": 0,
+      "explanation": "Dalam KPR takeover dengan fasilitas top up, debitur harus memperhitungkan penalti pelunasan dipercepat di bank asal, biaya appraisal jaminan oleh bank baru, serta biaya akta pembebanan hak tanggungan (APHT) baru karena adanya penambahan plafon kredit.",
+      "category": "Mortgage & Legal",
+      "sourceUrl": "https://www.rumah123.com/panduan-properti/kpr-takeover-proses-dan-biaya"
+    },
+    {
+      "id": "q2",
+      "question": "Apa dampak hukum dan administratif terhadap Hak Tanggungan lama ketika sebuah properti berhasil melalui proses KPR Takeover ke bank yang berbeda?",
+      "options": [
+        "Hak Tanggungan lama secara otomatis beralih tanpa perlu proses roya di Badan Pertanahan Nasional (BPN)",
+        "Hak Tanggungan lama wajib dilakukan penghapusan (roya) terlebih dahulu sebelum Hak Tanggungan baru atas nama bank pengganti diterbitkan",
+        "Bank lama tetap memegang Hak Tanggungan bersama dengan bank baru hingga tenor pinjaman lunas sepenuhnya",
+        "Sertifikat tanah harus diubah status kepemilikannya menjadi atas nama bank baru selama masa kredit berlangsung"
+      ],
+      "correctIndex": 1,
+      "explanation": "Proses takeover mewajibkan adanya proses roya (penghapusan) Hak Tanggungan pada sertifikat di BPN yang dibuktikan dengan surat lunas dari bank lama, sebelum akhirnya bank baru mendaftarkan Hak Tanggungan yang baru.",
+      "category": "Mortgage & Legal",
+      "sourceUrl": "https://www.rumah123.com/panduan-properti/kpr-takeover-proses-dan-biaya"
+    },
+    {
+      "id": "q3",
+      "question": "Bagaimana cara seorang Sales Agent menjelaskan skema 'penalti pelunasan dipercepat' kepada klien yang berniat melakukan takeover sebelum masa lock-in period berakhir?",
+      "options": [
+        "Penalti dihitung sebagai persentase tertentu dari sisa pokok pinjaman berjalan yang harus dibayarkan kepada bank asal sebagai kompensasi",
+        "Penalti adalah biaya administrasi tetap yang dibayarkan di muka kepada bank baru saat pengajuan aplikasi KPR",
+        "Penalti merupakan akumulasi bunga berjalan dari bulan pertama hingga bulan terakhir masa tenor pinjaman awal",
+        "Penalti adalah biaya pemeliharaan properti yang dipotong langsung dari nilai plafon KPR takeover"
+      ],
+      "correctIndex": 0,
+      "explanation": "Penalti pelunasan dipercepat (lock-in penalty) biasanya dikenakan oleh bank asal dengan persentase tertentu (misalnya 1%-3%) dari sisa pokok utang jika debitur melunasi pinjamannya sebelum masa komitmen berakhir.",
+      "category": "Mortgage & Legal",
+      "sourceUrl": "https://www.rumah123.com/panduan-properti/kpr-takeover-proses-dan-biaya"
+    },
+    {
+      "id": "q4",
+      "question": "Dalam skenario apa pengajuan KPR Takeover dengan opsi 'Top Up' berisiko tinggi ditolak oleh bank baru meskipun nilai appraisal properti meningkat signifikan?",
+      "options": [
+        "Rasio Debt Service Ratio (DSR) klien melampaui batas maksimum yang ditentukan bank akibat akumulasi cicilan baru dan utang lain",
+        "Sertifikat properti masih atas nama pengembang dan belum dipecah atas nama pemilik saat ini",
+        "Klien memiliki sejarah pelunasan KPR sebelumnya yang lancar tanpa pernah mengalami tunggakan",
+        "Bank asal memberikan diskon suku bunga ketika klien mengajukan surat permohonan pindah bank"
+      ],
+      "correctIndex": 0,
+      "explanation": "Meskipun nilai agunan naik, bank baru tetap menghitung kapasitas pembayaran melalui Debt Service Ratio (DSR). Jika total cicilan (cicilan takeover ditambah top up) melebihi ambang batas DSR bank (biasanya 40-50% dari penghasilan bersih), pengajuan akan ditolak.",
+      "category": "Mortgage & Legal",
+      "sourceUrl": "https://www.rumah123.com/panduan-properti/kpr-takeover-proses-dan-biaya"
+    },
+    {
+      "id": "q5",
+      "question": "Mengapa penting bagi Sales Agent untuk memahami sisa tenor (remaining tenor) ketika membantu klien membandingkan penawaran suku bunga fixed dari beberapa bank dalam proses takeover?",
+      "options": [
+        "Suku bunga fixed promosi biasanya hanya berlaku untuk periode tertentu (misal 1 hingga 5 tahun pertama), sehingga proyeksi cicilan setelah masa fixed berakhir harus dihitung cermat terhadap sisa tenor",
+        "Sisa tenor menentukan apakah bank akan mengenakan Pajak Penghasilan tambahan saat proses pengalihan kredit",
+        "Bank baru mewajibkan sisa tenor diperpanjang hingga batas usia maksimal pensiun tanpa terkecuali",
+        "Periode sisa tenor menentukan besarnya nilai jual objek pajak (NJOP) yang ditetapkan oleh pemerintah daerah"
+      ],
+      "correctIndex": 0,
+      "explanation": "Suku bunga fixed pada KPR takeover bersifat sementara (promosi). Agen harus paham bahwa setelah masa fixed habis, suku bunga akan menjadi floating, sehingga perhitungan jangka panjang terhadap sisa tenor sangat krusial bagi cash flow klien.",
+      "category": "Mortgage & Legal",
+      "sourceUrl": "https://www.rumah123.com/panduan-properti/kpr-takeover-proses-dan-biaya"
+    }
+  ]
+}
