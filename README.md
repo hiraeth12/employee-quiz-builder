@@ -1,6 +1,6 @@
 # 99 Group Employee Quiz Builder (Option C)
 
-**Live Demo:** `https://your-app-name.vercel.app` _(update after Vercel deployment)_
+**Live Demo:** [https://99group-quiz-builder.vercel.app/](https://99group-quiz-builder.vercel.app/)
 
 An internal learning tool for **99 Group** (Rumah123, 99.co, SRX) that turns real estate, PropTech, mortgage (KPR), and agent-skills topics into role-tailored multiple-choice quizzes in English or Bahasa Indonesia, grounded in live web sources.
 
