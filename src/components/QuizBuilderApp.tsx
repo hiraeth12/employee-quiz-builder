@@ -10,6 +10,7 @@ import type {
   QuizSuccessResponse,
 } from "@/lib/schema";
 import { exportQuizAsJson, exportQuizAsMarkdown } from "@/lib/export-quiz";
+import { ThemeToggle } from "./ThemeToggle";
 import { QuizGeneratorForm } from "./QuizGeneratorForm";
 import { QuizBuilderReview } from "./QuizBuilderReview";
 import { QuizRunner } from "./QuizRunner";
@@ -154,29 +155,31 @@ export function QuizBuilderApp() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50 font-sans text-slate-900">
+    <div className="flex min-h-screen flex-col bg-background font-sans text-foreground transition-colors duration-200 ease-(--ease-color)">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-4 focus:z-50 focus:inline-flex focus:min-h-11 focus:items-center focus:rounded-lg focus:bg-blue-700 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white focus:shadow-md focus:outline-none focus:ring-2 focus:ring-blue-700 focus:ring-offset-2"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-4 focus:z-50 focus:inline-flex focus:min-h-11 focus:items-center focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-primary-foreground focus:shadow-md focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background"
       >
         Skip to main content
       </a>
 
-      <header className="sticky top-0 z-20 border-b border-slate-200/90 bg-white/95 backdrop-blur-xs">
+      <header className="sticky top-0 z-20 border-b border-border/90 bg-surface/95 backdrop-blur-xs transition-colors duration-200 ease-(--ease-color)">
         <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-2.5 px-4 py-2.5 sm:gap-4 sm:px-6 sm:py-3.5 lg:px-8">
           <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
-           <img
-            src="/logo.svg"
-            alt="99 Group Logo"
-            aria-hidden="true"
-            translate="no"
-            className="h-8 w-auto shrink-0 sm:h-9"
+            <img
+              src="/logo.svg"
+              alt="99 Group Logo"
+              width={73}
+              height={28}
+              aria-hidden="true"
+              translate="no"
+              className="h-8 w-auto shrink-0 dark:brightness-115 sm:h-9"
             />
             <div className="min-w-0">
-              <h1 className="truncate text-sm font-semibold tracking-tight text-slate-900 sm:text-base">
+              <h1 className="truncate text-sm font-semibold tracking-tight text-foreground sm:text-base">
                 Employee Quiz Builder
               </h1>
-              <p className="truncate text-xs text-slate-600">
+              <p className="truncate text-xs text-foreground-secondary">
                 <span translate="no">99 Group</span>
                 <span className="sm:hidden"> · L&amp;D</span>
                 <span className="hidden sm:inline">
@@ -187,49 +190,53 @@ export function QuizBuilderApp() {
             </div>
           </div>
 
-          <nav aria-label="Quiz workflow stages" className="shrink-0">
-            <ol className="flex items-center gap-1 sm:gap-1.5">
-              {STEPS.map((step, idx) => {
-                const active = idx === activeStepIndex;
-                const completed = idx < activeStepIndex;
-                return (
-                  <li key={step.key}>
-                    <span
-                      aria-current={active ? "step" : undefined}
-                      className={`inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-medium transition-[background-color,color] duration-150 ease-(--ease-color) sm:px-2.5 sm:py-1.5 ${
-                        active
-                          ? "bg-blue-700 font-semibold text-white"
-                          : completed
-                            ? "bg-emerald-50 text-emerald-800 ring-1 ring-inset ring-emerald-200"
-                            : "bg-slate-100 text-slate-600"
-                      }`}
-                    >
-                      {completed ? (
-                        <>
-                          <Check
-                            className="h-3.5 w-3.5 shrink-0"
-                            aria-hidden="true"
-                          />
-                          <span className="sr-only">Completed: </span>
-                        </>
-                      ) : (
-                        <span className="tabular-nums">{idx + 1}</span>
-                      )}
+          <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
+            <ThemeToggle />
+
+            <nav aria-label="Quiz workflow stages" className="shrink-0">
+              <ol className="flex items-center gap-1 sm:gap-1.5">
+                {STEPS.map((step, idx) => {
+                  const active = idx === activeStepIndex;
+                  const completed = idx < activeStepIndex;
+                  return (
+                    <li key={step.key}>
                       <span
-                        className={
+                        aria-current={active ? "step" : undefined}
+                        className={`inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-medium transition-[background-color,color,box-shadow] duration-150 ease-(--ease-color) sm:px-2.5 sm:py-1.5 ${
                           active
-                            ? "inline"
-                            : "sr-only sm:not-sr-only sm:inline"
-                        }
+                            ? "bg-primary font-semibold text-primary-foreground"
+                            : completed
+                              ? "bg-success-soft text-success-text ring-1 ring-inset ring-success-border"
+                              : "bg-surface-secondary text-foreground-muted"
+                        }`}
                       >
-                        {step.label}
+                        {completed ? (
+                          <>
+                            <Check
+                              className="h-3.5 w-3.5 shrink-0"
+                              aria-hidden="true"
+                            />
+                            <span className="sr-only">Completed: </span>
+                          </>
+                        ) : (
+                          <span className="tabular-nums">{idx + 1}</span>
+                        )}
+                        <span
+                          className={
+                            active
+                              ? "inline"
+                              : "sr-only sm:not-sr-only sm:inline"
+                          }
+                        >
+                          {step.label}
+                        </span>
                       </span>
-                    </span>
-                  </li>
-                );
-              })}
-            </ol>
-          </nav>
+                    </li>
+                  );
+                })}
+              </ol>
+            </nav>
+          </div>
         </div>
       </header>
 
@@ -250,20 +257,20 @@ export function QuizBuilderApp() {
           />
         ) : (
           <div className="space-y-6">
-            <div className="flex flex-col gap-3 rounded-2xl border border-slate-200/90 bg-white p-3 shadow-xs sm:flex-row sm:items-center sm:justify-between sm:p-3.5">
+            <div className="flex flex-col gap-3 rounded-2xl border border-border bg-surface p-3 shadow-xs transition-colors duration-200 ease-(--ease-color) sm:flex-row sm:items-center sm:justify-between sm:p-3.5">
               <div
                 role="group"
                 aria-label="Quiz workspace view mode"
-                className="grid grid-cols-2 gap-1 rounded-xl border border-slate-200/90 bg-slate-100 p-1 sm:inline-grid"
+                className="grid grid-cols-2 gap-1 rounded-xl border border-border bg-surface-secondary p-1 sm:inline-grid"
               >
                 <button
                   type="button"
                   aria-pressed={workspaceMode === "builder"}
                   onClick={() => setWorkspaceMode("builder")}
-                  className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition-[background-color,color,box-shadow,transform] duration-150 ease-(--ease-out) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 active:scale-[0.985] sm:text-sm ${
+                  className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition-[background-color,color,box-shadow,transform] duration-150 ease-(--ease-out) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.985] sm:text-sm ${
                     workspaceMode === "builder"
-                      ? "bg-white text-blue-800 shadow-2xs ring-1 ring-slate-200"
-                      : "text-slate-700 hover:text-slate-900"
+                      ? "bg-surface text-primary-text shadow-2xs ring-1 ring-border-strong"
+                      : "text-foreground-muted hover:text-foreground"
                   }`}
                 >
                   <ClipboardList
@@ -276,10 +283,10 @@ export function QuizBuilderApp() {
                   type="button"
                   aria-pressed={workspaceMode === "employee"}
                   onClick={() => setWorkspaceMode("employee")}
-                  className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition-[background-color,color,box-shadow,transform] duration-150 ease-(--ease-out) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 active:scale-[0.985] sm:text-sm ${
+                  className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition-[background-color,color,box-shadow,transform] duration-150 ease-(--ease-out) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.985] sm:text-sm ${
                     workspaceMode === "employee"
-                      ? "bg-white text-blue-800 shadow-2xs ring-1 ring-slate-200"
-                      : "text-slate-700 hover:text-slate-900"
+                      ? "bg-surface text-primary-text shadow-2xs ring-1 ring-border-strong"
+                      : "text-foreground-muted hover:text-foreground"
                   }`}
                 >
                   <PlayCircle
@@ -291,8 +298,8 @@ export function QuizBuilderApp() {
               </div>
 
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
-                <p className="hidden text-xs font-medium text-slate-600 lg:block">
-                  <span className="tabular-nums font-semibold text-slate-800">
+                <p className="hidden text-xs font-medium text-foreground-secondary lg:block">
+                  <span className="tabular-nums font-semibold text-foreground">
                     {quiz.questions.length}
                   </span>{" "}
                   questions · {quiz.targetRole} · {quiz.difficulty}
@@ -300,7 +307,7 @@ export function QuizBuilderApp() {
                 <button
                   type="button"
                   onClick={handleCreateNew}
-                  className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-800 transition-[background-color,border-color,transform] duration-150 ease-(--ease-out) hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-1 active:scale-[0.985] sm:w-auto"
+                  className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-border-strong bg-surface px-4 py-2.5 text-sm font-medium text-foreground transition-[background-color,border-color,color,transform] duration-150 ease-(--ease-out) hover:bg-surface-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1 focus-visible:ring-offset-surface active:scale-[0.985] sm:w-auto"
                 >
                   <PlusCircle aria-hidden="true" className="h-4 w-4 shrink-0" />
                   <span>Create New Quiz</span>
@@ -341,8 +348,8 @@ export function QuizBuilderApp() {
         )}
       </main>
 
-      <footer className="border-t border-slate-200/80 bg-white">
-        <div className="mx-auto flex w-full max-w-7xl flex-col gap-1 px-4 py-4 text-xs text-slate-600 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+      <footer className="border-t border-border bg-surface transition-colors duration-200 ease-(--ease-color)">
+        <div className="mx-auto flex w-full max-w-7xl flex-col gap-1 px-4 py-4 text-xs text-foreground-secondary sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
           <span>
             <span translate="no">99 Group</span> Internal L&amp;D Assessment
             Workspace

@@ -58,3 +58,5 @@ node_modules/
 .playwright-cli/
 .gemini/
 .codex/
+screenshots/
+anti-slop/

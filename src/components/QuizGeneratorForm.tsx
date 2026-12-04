@@ -17,7 +17,6 @@ import GlideSelect from "@/components/ui/glide-select";
 import NumberFlow from "@number-flow/react";
 import { motion, MotionConfig } from "motion/react";
 
-
 interface QuickPreset {
   topic: string;
   language: QuizInput["language"];
@@ -139,16 +138,16 @@ export function QuizGeneratorForm({
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start lg:gap-8">
       <section
         aria-labelledby="configure-quiz-heading"
-        className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs sm:p-8 lg:col-span-8"
+        className="rounded-2xl border border-border bg-surface p-5 shadow-xs transition-colors duration-200 ease-(--ease-color) sm:p-8 lg:col-span-8"
       >
-        <div className="border-b border-slate-200/80 pb-5">
+        <div className="border-b border-border pb-5">
           <h2
             id="configure-quiz-heading"
-            className="text-xl font-semibold tracking-tight text-balance text-slate-900 sm:text-2xl"
+            className="text-xl font-semibold tracking-tight text-balance text-foreground sm:text-2xl"
           >
             Configure Employee Quiz
           </h2>
-          <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-slate-600">
+          <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-foreground-secondary">
             Build a role-specific multiple-choice assessment grounded in
             Indonesian and Southeast Asian real estate knowledge.
           </p>
@@ -157,24 +156,24 @@ export function QuizGeneratorForm({
         {rejected && (
           <div
             role="alert"
-            className="mt-6 rounded-xl border border-amber-300 bg-amber-50/90 p-4 text-amber-950 sm:p-5"
+            className="mt-6 rounded-xl border border-warning-border bg-warning-soft p-4 text-warning-text-strong sm:p-5"
           >
             <div className="flex items-start gap-3">
               <AlertTriangle
                 aria-hidden="true"
-                className="mt-0.5 h-5 w-5 shrink-0 text-amber-800"
+                className="mt-0.5 h-5 w-5 shrink-0 text-warning-text"
               />
               <div className="min-w-0 flex-1 space-y-3.5">
                 <div>
-                  <h3 className="text-sm font-semibold text-amber-950">
+                  <h3 className="text-sm font-semibold text-warning-text-strong">
                     Topic Outside 99 Group L&amp;D Scope
                   </h3>
-                  <p className="mt-1 text-sm leading-relaxed text-amber-900">
+                  <p className="mt-1 text-sm leading-relaxed text-warning-text">
                     {rejected.reason}
                   </p>
                 </div>
                 <div>
-                  <p className="mb-2 text-xs font-semibold text-amber-900">
+                  <p className="mb-2 text-xs font-semibold text-warning-text">
                     Select a relevant real estate topic instead:
                   </p>
                   <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
@@ -183,12 +182,12 @@ export function QuizGeneratorForm({
                         key={suggested}
                         type="button"
                         onClick={() => applySuggestedTopic(suggested)}
-                        className="inline-flex min-h-11 items-center justify-between gap-2 rounded-lg border border-amber-300 bg-white px-3.5 py-2.5 text-left text-xs font-medium text-amber-950 transition-[background-color,border-color,transform] duration-150 ease-(--ease-out) hover:border-amber-500 hover:bg-amber-100/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-800 focus-visible:ring-offset-1 active:scale-[0.99] sm:text-sm"
+                        className="inline-flex min-h-11 items-center justify-between gap-2 rounded-lg border border-warning-border bg-surface px-3.5 py-2.5 text-left text-xs font-medium text-foreground transition-[background-color,border-color,transform] duration-150 ease-(--ease-out) hover:border-warning hover:bg-warning-soft-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warning focus-visible:ring-offset-1 focus-visible:ring-offset-surface active:scale-[0.99] sm:text-sm"
                       >
                         <span className="min-w-0 break-words">{suggested}</span>
                         <ArrowUpRight
                           aria-hidden="true"
-                          className="h-4 w-4 shrink-0 text-amber-800"
+                          className="h-4 w-4 shrink-0 text-warning-text"
                         />
                       </button>
                     ))}
@@ -202,18 +201,20 @@ export function QuizGeneratorForm({
         {apiError && (
           <div
             role="alert"
-            className="mt-6 flex items-start gap-3 rounded-xl border border-rose-300 bg-rose-50 p-4 text-sm text-rose-950"
+            className="mt-6 flex items-start gap-3 rounded-xl border border-danger-border bg-danger-soft p-4 text-sm text-danger-text-strong"
           >
             <XCircle
               aria-hidden="true"
-              className="mt-0.5 h-5 w-5 shrink-0 text-rose-700"
+              className="mt-0.5 h-5 w-5 shrink-0 text-danger-text"
             />
             <div className="min-w-0">
-              <p className="font-semibold text-rose-950">
+              <p className="font-semibold text-danger-text-strong">
                 Unable to generate quiz
               </p>
-              <p className="mt-1 leading-relaxed text-rose-900">{apiError}</p>
-              <p className="mt-1.5 text-xs text-rose-800">
+              <p className="mt-1 leading-relaxed text-danger-text">
+                {apiError}
+              </p>
+              <p className="mt-1.5 text-xs text-danger-text">
                 Verify your connection or refine the topic, then submit again.
               </p>
             </div>
@@ -225,26 +226,26 @@ export function QuizGeneratorForm({
             <div className="flex items-baseline justify-between gap-2">
               <label
                 htmlFor="quiz-topic"
-                className="block text-sm font-medium text-slate-900"
+                className="block text-sm font-medium text-foreground"
               >
                 Quiz Topic
               </label>
               <span
                 id="topic-counter"
-                className="text-xs font-medium tabular-nums text-slate-600"
+                className="text-xs font-medium tabular-nums text-foreground-secondary"
               >
-                 <NumberFlow
-                    value={input.topic.length} 
-                    suffix=" / 150"
-                    spinTiming={{
-                      duration: 400,
-                      easing: "ease-out",
-                    }}
-                    opacityTiming={{
-                      duration: 200,
-                      easing: "ease-out",
-                    }}
-                  />
+                <NumberFlow
+                  value={input.topic.length}
+                  suffix=" / 150"
+                  spinTiming={{
+                    duration: 400,
+                    easing: "ease-out",
+                  }}
+                  opacityTiming={{
+                    duration: 200,
+                    easing: "ease-out",
+                  }}
+                />
               </span>
             </div>
             <input
@@ -262,30 +263,30 @@ export function QuizGeneratorForm({
               }
               onChange={(e) => onChange({ ...input, topic: e.target.value })}
               placeholder="e.g., Property market updates in Jakarta…"
-              className="mt-2 min-h-12 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-500 transition-[border-color,box-shadow] duration-150 ease-(--ease-color) hover:border-slate-400 focus-visible:border-blue-700 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-blue-700/15 disabled:bg-slate-100 disabled:text-slate-500"
+              className="mt-2 min-h-12 w-full rounded-xl border border-border-strong bg-surface px-4 py-3 text-sm text-foreground placeholder:text-foreground-secondary transition-[background-color,border-color,box-shadow,color] duration-150 ease-(--ease-color) hover:border-foreground-secondary focus-visible:border-primary focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-primary/20 disabled:bg-surface-secondary disabled:text-foreground-secondary"
             />
             {hasLengthError && (
               <p
                 id="topic-error"
                 role="status"
                 aria-live="polite"
-                className="mt-1.5 text-xs font-medium text-rose-700"
+                className="mt-1.5 text-xs font-medium text-danger-text"
               >
                 Enter at least 3 characters to generate a quiz.
               </p>
             )}
           </div>
 
-          <div className="grid grid-cols-1 gap-6 border-t border-slate-200/80 pt-6 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-6 border-t border-border pt-6 md:grid-cols-2">
             <div className="min-w-0">
               <div className="flex min-h-6 items-center">
                 <label
                   htmlFor="target-role"
-                  className="flex items-center gap-1.5 text-sm font-medium text-slate-900"
+                  className="flex items-center gap-1.5 text-sm font-medium text-foreground"
                 >
                   <Users
                     aria-hidden="true"
-                    className="h-4 w-4 shrink-0 text-slate-600"
+                    className="h-4 w-4 shrink-0 text-foreground-secondary"
                   />
                   Target Role
                 </label>
@@ -303,16 +304,16 @@ export function QuizGeneratorForm({
                   }
                   disabled={isLoading}
                   ariaLabel="Target role"
-                  surfaceColor="#ffffff"
-                  accentColor="#1d4ed8"
-                  highlightColor="#f1f5f9"
-                  textColor="#0f172a"
+                  surfaceColor="var(--surface)"
+                  accentColor="var(--primary)"
+                  highlightColor="var(--surface-secondary)"
+                  textColor="var(--foreground)"
                   size="lg"
                   radius={12}
                   placement="bottom"
                   align="left"
                   className="block w-full"
-                  triggerClassName="flex w-full justify-between rounded-xl border border-slate-300 px-3.5 text-sm font-medium hover:border-slate-400 focus-visible:border-blue-700 focus-visible:ring-3 focus-visible:ring-blue-700/15"
+                  triggerClassName="flex w-full justify-between rounded-xl border border-border-strong px-3.5 text-sm font-medium hover:border-foreground-secondary focus-visible:border-primary focus-visible:ring-3 focus-visible:ring-primary/20"
                 />
               </div>
             </div>
@@ -321,15 +322,15 @@ export function QuizGeneratorForm({
               <div className="flex min-h-6 items-center justify-between gap-2">
                 <label
                   htmlFor="question-count"
-                  className="flex items-center gap-1.5 text-sm font-medium text-slate-900"
+                  className="flex items-center gap-1.5 text-sm font-medium text-foreground"
                 >
                   <Hash
                     aria-hidden="true"
-                    className="h-4 w-4 shrink-0 text-slate-600"
+                    className="h-4 w-4 shrink-0 text-foreground-secondary"
                   />
                   Question Count
                 </label>
-                <span className="shrink-0 rounded-md border border-blue-200/90 bg-blue-50 px-2.5 py-0.5 text-xs font-semibold tabular-nums text-blue-800">
+                <span className="shrink-0 rounded-md border border-primary-soft-border bg-primary-soft px-2.5 py-0.5 text-xs font-semibold tabular-nums text-primary-text">
                   <NumberFlow
                     value={input.questionCount}
                     suffix=" questions"
@@ -344,10 +345,10 @@ export function QuizGeneratorForm({
                   />
                 </span>
               </div>
-              <div className="mt-2 flex h-11 items-center gap-3 rounded-xl border border-slate-200/80 bg-slate-50/70 px-3.5">
+              <div className="mt-2 flex h-11 items-center gap-3 rounded-xl border border-border bg-surface-secondary/70 px-3.5">
                 <span
                   aria-hidden="true"
-                  className="text-xs font-semibold tabular-nums text-slate-600"
+                  className="text-xs font-semibold tabular-nums text-foreground-secondary"
                 >
                   3
                 </span>
@@ -367,11 +368,11 @@ export function QuizGeneratorForm({
                       questionCount: Number(e.target.value),
                     })
                   }
-                  className="h-full w-full accent-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 disabled:opacity-50"
+                  className="h-full w-full accent-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface disabled:opacity-50"
                 />
                 <span
                   aria-hidden="true"
-                  className="text-xs font-semibold tabular-nums text-slate-600"
+                  className="text-xs font-semibold tabular-nums text-foreground-secondary"
                 >
                   10
                 </span>
@@ -380,14 +381,14 @@ export function QuizGeneratorForm({
 
             <MotionConfig reducedMotion="user">
               <fieldset className="min-w-0">
-                <legend className="flex min-h-6 items-center gap-1.5 text-sm font-medium text-slate-900">
+                <legend className="flex min-h-6 items-center gap-1.5 text-sm font-medium text-foreground">
                   <Globe
                     aria-hidden="true"
-                    className="h-4 w-4 shrink-0 text-slate-600"
+                    className="h-4 w-4 shrink-0 text-foreground-secondary"
                   />
                   Language
                 </legend>
-                <div className="relative mt-2 grid grid-cols-2 gap-1 rounded-xl border border-slate-200/90 bg-slate-100 p-1">
+                <div className="relative mt-2 grid grid-cols-2 gap-1 rounded-xl border border-border bg-surface-secondary p-1">
                   {LANGUAGE_OPTIONS.map((opt) => {
                     const active = input.language === opt.value;
                     return (
@@ -396,11 +397,13 @@ export function QuizGeneratorForm({
                         type="button"
                         disabled={isLoading}
                         aria-pressed={active}
-                        onClick={() => onChange({ ...input, language: opt.value })}
-                        className={`relative inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg px-2.5 py-2 text-xs font-semibold whitespace-nowrap transition-[color,transform] duration-150 ease-(--ease-out) focus-visible:z-20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 active:scale-[0.985] motion-reduce:active:scale-100 disabled:opacity-50 disabled:active:scale-100 sm:px-3 sm:text-sm lg:text-xs xl:text-sm ${
+                        onClick={() =>
+                          onChange({ ...input, language: opt.value })
+                        }
+                        className={`relative inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg px-2.5 py-2 text-xs font-semibold whitespace-nowrap transition-[color,transform] duration-150 ease-(--ease-out) focus-visible:z-20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.985] motion-reduce:active:scale-100 disabled:opacity-50 disabled:active:scale-100 sm:px-3 sm:text-sm lg:text-xs xl:text-sm ${
                           active
-                            ? "text-blue-800"
-                            : "text-slate-700 hover:text-slate-900"
+                            ? "text-primary-text"
+                            : "text-foreground-muted hover:text-foreground"
                         }`}
                       >
                         {active && (
@@ -408,7 +411,7 @@ export function QuizGeneratorForm({
                             layoutId="language-active-indicator"
                             aria-hidden="true"
                             transition={SEGMENT_INDICATOR_TRANSITION}
-                            className="pointer-events-none absolute inset-0 rounded-lg bg-white shadow-2xs ring-1 ring-slate-200"
+                            className="pointer-events-none absolute inset-0 rounded-lg bg-surface shadow-2xs ring-1 ring-border-strong"
                           />
                         )}
                         <span className="relative z-10">{opt.label}</span>
@@ -416,8 +419,8 @@ export function QuizGeneratorForm({
                           translate="no"
                           className={`relative z-10 rounded px-1.5 py-0.5 text-[11px] font-bold transition-colors duration-150 ease-(--ease-color) ${
                             active
-                              ? "bg-blue-50 text-blue-800"
-                              : "bg-slate-200/70 text-slate-600"
+                              ? "bg-primary-soft text-primary-text"
+                              : "bg-background text-foreground-secondary ring-1 ring-inset ring-border"
                           }`}
                         >
                           {opt.badge}
@@ -429,14 +432,14 @@ export function QuizGeneratorForm({
               </fieldset>
 
               <fieldset className="min-w-0">
-                <legend className="flex min-h-6 items-center gap-1.5 text-sm font-medium text-slate-900">
+                <legend className="flex min-h-6 items-center gap-1.5 text-sm font-medium text-foreground">
                   <SlidersHorizontal
                     aria-hidden="true"
-                    className="h-4 w-4 shrink-0 text-slate-600"
+                    className="h-4 w-4 shrink-0 text-foreground-secondary"
                   />
                   Difficulty
                 </legend>
-                <div className="relative mt-2 grid grid-cols-3 gap-1 rounded-xl border border-slate-200/90 bg-slate-100 p-1">
+                <div className="relative mt-2 grid grid-cols-3 gap-1 rounded-xl border border-border bg-surface-secondary p-1">
                   {DIFFICULTIES.map((level) => {
                     const active = input.difficulty === level;
                     return (
@@ -445,11 +448,13 @@ export function QuizGeneratorForm({
                         type="button"
                         disabled={isLoading}
                         aria-pressed={active}
-                        onClick={() => onChange({ ...input, difficulty: level })}
-                        className={`relative inline-flex min-h-11 items-center justify-center rounded-lg px-2 py-2 text-xs font-semibold whitespace-nowrap transition-[color,transform] duration-150 ease-(--ease-out) focus-visible:z-20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 active:scale-[0.985] motion-reduce:active:scale-100 disabled:opacity-50 disabled:active:scale-100 sm:text-sm lg:px-1.5 lg:text-xs xl:px-2.5 xl:text-sm ${
+                        onClick={() =>
+                          onChange({ ...input, difficulty: level })
+                        }
+                        className={`relative inline-flex min-h-11 items-center justify-center rounded-lg px-2 py-2 text-xs font-semibold whitespace-nowrap transition-[color,transform] duration-150 ease-(--ease-out) focus-visible:z-20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.985] motion-reduce:active:scale-100 disabled:opacity-50 disabled:active:scale-100 sm:text-sm lg:px-1.5 lg:text-xs xl:px-2.5 xl:text-sm ${
                           active
-                            ? "text-blue-800"
-                            : "text-slate-700 hover:text-slate-900"
+                            ? "text-primary-text"
+                            : "text-foreground-muted hover:text-foreground"
                         }`}
                       >
                         {active && (
@@ -457,7 +462,7 @@ export function QuizGeneratorForm({
                             layoutId="difficulty-active-indicator"
                             aria-hidden="true"
                             transition={SEGMENT_INDICATOR_TRANSITION}
-                            className="pointer-events-none absolute inset-0 rounded-lg bg-white shadow-2xs ring-1 ring-slate-200"
+                            className="pointer-events-none absolute inset-0 rounded-lg bg-surface shadow-2xs ring-1 ring-border-strong"
                           />
                         )}
                         <span className="relative z-10">{level}</span>
@@ -469,11 +474,11 @@ export function QuizGeneratorForm({
             </MotionConfig>
           </div>
 
-          <div className="border-t border-slate-200/80 pt-5">
+          <div className="border-t border-border pt-5">
             <button
               type="submit"
               disabled={!canSubmit}
-              className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-transparent bg-blue-700 px-6 py-3 text-sm font-semibold text-white shadow-xs transition-[background-color,border-color,color,box-shadow,transform] duration-150 ease-(--ease-out) hover:bg-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 active:scale-[0.99] disabled:border-slate-200 disabled:bg-slate-100 disabled:text-slate-500 disabled:shadow-none disabled:active:scale-100"
+              className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-transparent bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-xs transition-[background-color,border-color,color,box-shadow,transform] duration-150 ease-(--ease-out) hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface active:scale-[0.99] disabled:border-border disabled:bg-surface-secondary disabled:text-foreground-secondary disabled:shadow-none disabled:active:scale-100"
             >
               {isLoading ? (
                 <>
@@ -493,7 +498,7 @@ export function QuizGeneratorForm({
 
             <div aria-live="polite" className="mt-3 empty:mt-0">
               {isLoading && (
-                <div className="flex items-center justify-center gap-2 rounded-lg border border-blue-200/80 bg-blue-50/60 px-3.5 py-2.5 text-center text-xs text-blue-900">
+                <div className="flex items-center justify-center gap-2 rounded-lg border border-primary-soft-border bg-primary-soft px-3.5 py-2.5 text-center text-xs text-foreground">
                   <span>
                     Researching real estate context and drafting{" "}
                     <strong className="font-semibold tabular-nums">
@@ -516,15 +521,15 @@ export function QuizGeneratorForm({
       >
         <section
           aria-labelledby="quick-presets-heading"
-          className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs sm:p-6"
+          className="rounded-2xl border border-border bg-surface p-5 shadow-xs transition-colors duration-200 ease-(--ease-color) sm:p-6"
         >
           <h3
             id="quick-presets-heading"
-            className="text-base font-semibold leading-snug tracking-tight text-slate-900"
+            className="text-base font-semibold leading-snug tracking-tight text-foreground"
           >
             Quick Presets
           </h3>
-          <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+          <p className="mt-1.5 text-xs leading-relaxed text-foreground-secondary">
             Select a ready-made real estate scenario to populate topic, role,
             difficulty, and language in one click.
           </p>
@@ -544,17 +549,13 @@ export function QuizGeneratorForm({
                   disabled={isLoading}
                   aria-pressed={isSelected}
                   onClick={() => applyPreset(preset)}
-                  className={`flex min-h-[4.25rem] w-full flex-col justify-center gap-1.5 rounded-xl border px-3.5 py-2.5 text-left transition-[background-color,border-color,color,transform] duration-150 ease-(--ease-out) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-1 active:scale-[0.99] disabled:opacity-50 disabled:active:scale-100 ${
+                  className={`flex min-h-[4.25rem] w-full flex-col justify-center gap-1.5 rounded-xl border px-3.5 py-2.5 text-left transition-[background-color,border-color,color,transform] duration-150 ease-(--ease-out) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1 focus-visible:ring-offset-surface active:scale-[0.99] disabled:opacity-50 disabled:active:scale-100 ${
                     isSelected
-                      ? "border-blue-600 bg-blue-50/80 text-blue-950"
-                      : "border-slate-200 bg-slate-50/70 text-slate-900 hover:border-slate-300 hover:bg-slate-100/80"
+                      ? "border-primary bg-primary-soft text-foreground"
+                      : "border-border bg-surface-secondary/65 text-foreground hover:border-border-strong hover:bg-surface-secondary"
                   }`}
                 >
-                  <span
-                    className={`text-sm font-semibold leading-snug break-words ${
-                      isSelected ? "text-blue-950" : "text-slate-900"
-                    }`}
-                  >
+                  <span className="text-sm font-semibold leading-snug text-foreground break-words">
                     {preset.topic}
                   </span>
                   <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -562,15 +563,17 @@ export function QuizGeneratorForm({
                       translate="no"
                       className={`inline-flex items-center rounded px-1.5 py-0.5 text-[11px] font-semibold leading-none uppercase tracking-wide ${
                         isSelected
-                          ? "bg-blue-700 text-white"
-                          : "bg-white text-slate-700 ring-1 ring-inset ring-slate-200"
+                          ? "bg-primary text-primary-foreground"
+                          : "bg-surface text-foreground-secondary ring-1 ring-inset ring-border"
                       }`}
                     >
                       {preset.language}
                     </span>
                     <span
                       className={
-                        isSelected ? "text-blue-900" : "text-slate-600"
+                        isSelected
+                          ? "text-primary-text"
+                          : "text-foreground-secondary"
                       }
                     >
                       {preset.targetRole} · {preset.difficulty}
@@ -584,44 +587,50 @@ export function QuizGeneratorForm({
 
         <section
           aria-labelledby="config-summary-heading"
-          className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs sm:p-6"
+          className="rounded-2xl border border-border bg-surface p-5 shadow-xs transition-colors duration-200 ease-(--ease-color) sm:p-6"
         >
           <h3
             id="config-summary-heading"
-            className="text-base font-semibold leading-snug tracking-tight text-slate-900"
+            className="text-base font-semibold leading-snug tracking-tight text-foreground"
           >
             Assessment Summary
           </h3>
-          <dl className="mt-3 divide-y divide-slate-100 text-xs">
+          <dl className="mt-3 divide-y divide-border text-xs">
             <div className="flex items-baseline justify-between gap-4 py-2 first:pt-0">
-              <dt className="shrink-0 text-slate-600">Target Role</dt>
-              <dd className="text-right font-medium text-slate-900">
+              <dt className="shrink-0 text-foreground-secondary">Target Role</dt>
+              <dd className="text-right font-medium text-foreground">
                 {input.targetRole}
               </dd>
             </div>
             <div className="flex items-baseline justify-between gap-4 py-2">
-              <dt className="shrink-0 text-slate-600">Difficulty</dt>
-              <dd className="text-right font-medium text-slate-900">
+              <dt className="shrink-0 text-foreground-secondary">Difficulty</dt>
+              <dd className="text-right font-medium text-foreground">
                 {input.difficulty}
               </dd>
             </div>
             <div className="flex items-baseline justify-between gap-4 py-2">
-              <dt className="shrink-0 text-slate-600">Language</dt>
-              <dd className="text-right font-medium text-slate-900">
+              <dt className="shrink-0 text-foreground-secondary">Language</dt>
+              <dd className="text-right font-medium text-foreground">
                 {activeLanguageLabel} ({input.language.toUpperCase()})
               </dd>
             </div>
             <div className="flex items-baseline justify-between gap-4 py-2">
-              <dt className="shrink-0 text-slate-600">Question Count</dt>
-              <dd className="text-right font-medium tabular-nums text-slate-900">
+              <dt className="shrink-0 text-foreground-secondary">
+                Question Count
+              </dt>
+              <dd className="text-right font-medium tabular-nums text-foreground">
                 {input.questionCount} questions
               </dd>
             </div>
             <div className="flex items-baseline justify-between gap-4 pt-2">
-              <dt className="shrink-0 text-slate-600">Topic Status</dt>
+              <dt className="shrink-0 text-foreground-secondary">
+                Topic Status
+              </dt>
               <dd
                 className={`text-right font-medium ${
-                  canSubmit ? "text-emerald-800" : "text-slate-700"
+                  canSubmit
+                    ? "text-success-text"
+                    : "text-foreground-secondary"
                 }`}
               >
                 {canSubmit ? "Ready to generate" : "Enter 3+ characters"}

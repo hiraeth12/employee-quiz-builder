@@ -69,43 +69,43 @@ export function QuizRunner({
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start lg:gap-8">
       <aside
         aria-label="Quiz progress and question navigator"
-        className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs sm:p-6 lg:sticky lg:top-24 lg:col-span-4"
+        className="rounded-2xl border border-border bg-surface p-5 shadow-xs transition-colors duration-200 ease-(--ease-color) sm:p-6 lg:sticky lg:top-24 lg:col-span-4"
       >
         <h2
           id="runner-quiz-title"
-          className="text-lg font-semibold tracking-tight text-balance text-slate-900 sm:text-xl"
+          className="text-lg font-semibold tracking-tight text-balance text-foreground sm:text-xl"
         >
           {quiz.quizTitle}
         </h2>
-        <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
+        <p className="mt-1.5 text-sm leading-relaxed text-foreground-secondary">
           {quiz.summary}
         </p>
 
         <div className="mt-3.5 flex flex-wrap items-center gap-2">
-          <span className="rounded-md border border-blue-200/90 bg-blue-50 px-2.5 py-1 text-xs font-semibold text-blue-800">
+          <span className="rounded-md border border-primary-soft-border bg-primary-soft px-2.5 py-1 text-xs font-semibold text-primary-text">
             {quiz.targetRole}
           </span>
-          <span className="rounded-md border border-slate-200 bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700">
+          <span className="rounded-md border border-border bg-surface-secondary px-2.5 py-1 text-xs font-medium text-foreground-muted">
             {quiz.difficulty}
           </span>
           <span
             translate="no"
-            className="rounded-md border border-slate-200 bg-slate-100 px-2.5 py-1 text-xs font-semibold uppercase text-slate-700"
+            className="rounded-md border border-border bg-surface-secondary px-2.5 py-1 text-xs font-semibold uppercase text-foreground-muted"
           >
             {quiz.language}
           </span>
         </div>
 
-        <div className="mt-5 border-t border-slate-200/80 pt-4">
-          <div className="flex items-center justify-between gap-2 text-xs font-medium text-slate-700">
+        <div className="mt-5 border-t border-border pt-4">
+          <div className="flex items-center justify-between gap-2 text-xs font-medium text-foreground-secondary">
             <span className="tabular-nums">
               Question{" "}
-              <strong className="font-semibold text-slate-900">
+              <strong className="font-semibold text-foreground">
                 {currentIndex + 1}
               </strong>{" "}
               of {totalQuestions}
             </span>
-            <span className="tabular-nums text-slate-600">
+            <span className="tabular-nums text-foreground-secondary">
               {answeredCount} of {totalQuestions} answered
             </span>
           </div>
@@ -115,10 +115,10 @@ export function QuizRunner({
             aria-valuenow={progressPercent}
             aria-valuemin={0}
             aria-valuemax={100}
-            className="mt-2 h-2 w-full overflow-hidden rounded-full bg-slate-100"
+            className="mt-2 h-2 w-full overflow-hidden rounded-full bg-surface-secondary"
           >
             <div
-              className="h-full w-full origin-left rounded-full bg-blue-700 transition-transform duration-300 ease-(--ease-out)"
+              className="h-full w-full origin-left rounded-full bg-primary transition-transform duration-300 ease-(--ease-out)"
               style={{ transform: `scaleX(${progressScale})` }}
             />
           </div>
@@ -135,19 +135,19 @@ export function QuizRunner({
                       onClick={() => onNavigate(idx)}
                       aria-current={isCurrent ? "step" : undefined}
                       aria-label={`Question ${idx + 1}${isCurrent ? ", current" : ""}${isAnswered ? ", answered" : ", unanswered"}`}
-                      className={`inline-flex h-11 min-w-11 items-center justify-center gap-1 rounded-lg border px-2.5 text-xs font-semibold tabular-nums transition-[background-color,border-color,color,box-shadow,transform] duration-150 ease-(--ease-out) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-1 active:scale-[0.97] ${
+                      className={`inline-flex h-11 min-w-11 items-center justify-center gap-1 rounded-lg border px-2.5 text-xs font-semibold tabular-nums transition-[background-color,border-color,color,box-shadow,transform] duration-150 ease-(--ease-out) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1 focus-visible:ring-offset-surface active:scale-[0.97] ${
                         isCurrent
-                          ? "border-blue-700 bg-blue-700 text-white shadow-2xs"
+                          ? "border-primary bg-primary text-primary-foreground shadow-2xs"
                           : isAnswered
-                            ? "border-blue-300 bg-blue-50/80 text-blue-900 hover:border-blue-400 hover:bg-blue-100/70"
-                            : "border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300 hover:bg-slate-100"
+                            ? "border-primary-soft-border bg-primary-soft text-primary-text hover:bg-primary-soft-hover"
+                            : "border-border bg-surface-secondary/70 text-foreground hover:border-border-strong hover:bg-surface-secondary"
                       }`}
                     >
                       <span>{idx + 1}</span>
                       {isAnswered && !isCurrent && (
                         <Check
                           aria-hidden="true"
-                          className="h-3.5 w-3.5 shrink-0 text-blue-700"
+                          className="h-3.5 w-3.5 shrink-0 text-primary-text"
                         />
                       )}
                     </button>
@@ -161,20 +161,20 @@ export function QuizRunner({
 
       <section
         aria-labelledby={questionHeadingId}
-        className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs sm:p-8 lg:col-span-8"
+        className="rounded-2xl border border-border bg-surface p-5 shadow-xs transition-colors duration-200 ease-(--ease-color) sm:p-8 lg:col-span-8"
       >
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/80 pb-3.5">
-          <span className="text-xs font-semibold tabular-nums text-slate-700">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3.5">
+          <span className="text-xs font-semibold tabular-nums text-foreground-secondary">
             Question {currentIndex + 1} of {totalQuestions}
           </span>
-          <span className="rounded-md border border-slate-200 bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700">
+          <span className="rounded-md border border-border bg-surface-secondary px-2.5 py-1 text-xs font-medium text-foreground-muted">
             {currentQuestion.category}
           </span>
         </div>
 
         <h3
           id={questionHeadingId}
-          className="mt-5 text-base font-semibold leading-relaxed text-pretty text-slate-900 sm:text-lg"
+          className="mt-5 text-base font-semibold leading-relaxed text-pretty text-foreground sm:text-lg"
         >
           {currentQuestion.question}
         </h3>
@@ -202,10 +202,10 @@ export function QuizRunner({
                 tabIndex={tabFocusable ? 0 : -1}
                 onKeyDown={(e) => handleOptionKeyDown(e, optIdx)}
                 onClick={() => onSelectAnswer(currentIndex, optIdx)}
-                className={`group flex min-h-14 w-full items-start gap-3.5 rounded-xl border p-3.5 text-left transition-[background-color,border-color,box-shadow,transform] duration-150 ease-(--ease-out) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-1 active:scale-[0.992] sm:p-4 ${
+                className={`group flex min-h-14 w-full items-start gap-3.5 rounded-xl border p-3.5 text-left transition-[background-color,border-color,box-shadow,transform] duration-150 ease-(--ease-out) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1 focus-visible:ring-offset-surface active:scale-[0.992] sm:p-4 ${
                   isSelected
-                    ? "border-blue-600 bg-blue-50/70 shadow-2xs ring-1 ring-blue-600/20"
-                    : "border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50/80"
+                    ? "border-primary bg-primary-soft shadow-2xs ring-1 ring-primary/20"
+                    : "border-border bg-surface hover:border-border-strong hover:bg-surface-secondary/65"
                 }`}
               >
                 <span
@@ -213,17 +213,15 @@ export function QuizRunner({
                   translate="no"
                   className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-md border text-xs font-bold transition-[background-color,border-color,color] duration-150 ease-(--ease-color) ${
                     isSelected
-                      ? "border-blue-700 bg-blue-700 text-white"
-                      : "border-slate-300 bg-slate-50 text-slate-700 group-hover:border-slate-400 group-hover:bg-white"
+                      ? "border-primary bg-primary text-primary-foreground"
+                      : "border-border-strong bg-surface-secondary text-foreground group-hover:bg-surface"
                   }`}
                 >
                   {letter}
                 </span>
                 <span
-                  className={`min-w-0 flex-1 pt-0.5 text-sm leading-relaxed break-words ${
-                    isSelected
-                      ? "font-medium text-slate-950"
-                      : "text-slate-800"
+                  className={`min-w-0 flex-1 pt-0.5 text-sm leading-relaxed text-foreground break-words ${
+                    isSelected ? "font-medium" : ""
                   }`}
                 >
                   {option}
@@ -231,12 +229,12 @@ export function QuizRunner({
                 {isSelected ? (
                   <CheckCircle2
                     aria-hidden="true"
-                    className="mt-0.5 h-5 w-5 shrink-0 text-blue-700"
+                    className="mt-0.5 h-5 w-5 shrink-0 text-primary-text"
                   />
                 ) : (
                   <span
                     aria-hidden="true"
-                    className="mt-1 h-4 w-4 shrink-0 rounded-full border border-slate-300 transition-colors duration-150 group-hover:border-slate-400"
+                    className="mt-1 h-4 w-4 shrink-0 rounded-full border border-border-strong transition-colors duration-150 group-hover:border-foreground-secondary"
                   />
                 )}
               </button>
@@ -244,12 +242,12 @@ export function QuizRunner({
           })}
         </div>
 
-        <div className="mt-7 flex flex-col gap-3 border-t border-slate-200/80 pt-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-7 flex flex-col gap-3 border-t border-border pt-5 sm:flex-row sm:items-center sm:justify-between">
           <button
             type="button"
             disabled={isFirst}
             onClick={() => onNavigate(currentIndex - 1)}
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-800 transition-[background-color,border-color,color,transform] duration-150 ease-(--ease-out) hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-1 active:scale-[0.985] disabled:border-slate-200 disabled:bg-slate-100 disabled:text-slate-400 disabled:active:scale-100"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border-strong bg-surface px-4 py-2.5 text-sm font-medium text-foreground transition-[background-color,border-color,color,transform] duration-150 ease-(--ease-out) hover:bg-surface-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1 focus-visible:ring-offset-surface active:scale-[0.985] disabled:border-border disabled:bg-surface-secondary disabled:text-foreground-secondary disabled:active:scale-100"
           >
             <ArrowLeft aria-hidden="true" className="h-4 w-4 shrink-0" />
             <span>Previous</span>
@@ -259,7 +257,7 @@ export function QuizRunner({
             <button
               type="button"
               onClick={() => onNavigate(currentIndex + 1)}
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition-[background-color,box-shadow,transform] duration-150 ease-(--ease-out) hover:bg-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-1 active:scale-[0.985]"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-xs transition-[background-color,color,box-shadow,transform] duration-150 ease-(--ease-out) hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1 focus-visible:ring-offset-surface active:scale-[0.985]"
             >
               <span>Next Question</span>
               <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
@@ -270,14 +268,14 @@ export function QuizRunner({
                 type="button"
                 disabled={!allAnswered}
                 onClick={onSubmitQuiz}
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-transparent bg-blue-700 px-6 py-2.5 text-sm font-semibold text-white shadow-xs transition-[background-color,border-color,color,box-shadow,transform] duration-150 ease-(--ease-out) hover:bg-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-1 active:scale-[0.985] disabled:border-slate-200 disabled:bg-slate-100 disabled:text-slate-500 disabled:shadow-none disabled:active:scale-100"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-transparent bg-primary px-6 py-2.5 text-sm font-semibold text-primary-foreground shadow-xs transition-[background-color,border-color,color,box-shadow,transform] duration-150 ease-(--ease-out) hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1 focus-visible:ring-offset-surface active:scale-[0.985] disabled:border-border disabled:bg-surface-secondary disabled:text-foreground-secondary disabled:shadow-none disabled:active:scale-100"
               >
                 <Send aria-hidden="true" className="h-4 w-4 shrink-0" />
                 <span>Submit Quiz</span>
               </button>
               <div aria-live="polite" className="empty:hidden">
                 {!allAnswered && (
-                  <p className="text-center text-xs font-medium tabular-nums text-amber-800 sm:text-right">
+                  <p className="text-center text-xs font-medium tabular-nums text-warning-text sm:text-right">
                     Answer {remainingCount} more{" "}
                     {remainingCount === 1 ? "question" : "questions"} to submit
                   </p>
